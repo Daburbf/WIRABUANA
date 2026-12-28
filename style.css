@@ -7426,3 +7426,88 @@ footer.wb-footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Clean Underline Active Nav & Glassmorphic Submenu Dropdown
+   ========================================================================== */
+
+header.wb-header .nav-center > a:not(.nav-cta),
+header.wb-header .dropdown > button {
+  position: relative;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 8px 4px;
+  color: rgba(255, 255, 255, 0.86);
+  transition: color 180ms ease;
+}
+
+header.wb-header .nav-center > a:not(.nav-cta)::after,
+header.wb-header .dropdown > button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: #e85002;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header.wb-header .nav-center > a:not(.nav-cta):hover,
+header.wb-header .dropdown > button:hover {
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+}
+
+header.wb-header .nav-center > a:not(.nav-cta).router-link-exact-active,
+header.wb-header .dropdown > button.active,
+header.wb-header .dropdown > button[aria-expanded="true"] {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #f16001;
+}
+
+header.wb-header .nav-center > a:not(.nav-cta).router-link-exact-active::after,
+header.wb-header .dropdown > button.active::after,
+header.wb-header .dropdown > button[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+
+header.wb-header .dropdown .submenu {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 16, 18, 0.78) 0%,
+    rgba(28, 14, 10, 0.72) 60%,
+    rgba(64, 24, 10, 0.68) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow:
+    0 24px 48px -16px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+header.wb-header .dropdown .submenu a {
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 10px 14px;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+header.wb-header .dropdown .submenu a:hover,
+header.wb-header .dropdown .submenu a.router-link-exact-active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f16001;
+}
