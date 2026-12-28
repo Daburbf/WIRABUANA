@@ -1479,14 +1479,6 @@ watch(
                 <p v-for="line in paragraphs(p.history)" :key="line">
                   {{ line }}
                 </p>
-                <div class="actions">
-                  <RouterLink class="section-link" to="/magang"
-                    >Arsip magang &amp; PKL</RouterLink
-                  >
-                  <RouterLink class="section-link" to="/proyek"
-                    >Portofolio proyek</RouterLink
-                  >
-                </div>
               </div>
               <ol class="history-timeline">
                 <li
@@ -1565,7 +1557,7 @@ watch(
               aria-labelledby="staff-title"
             >
               <p class="wb-section-kicker">Sumber daya manusia</p>
-              <h2 id="staff-title">Profil tim &amp; dokumentasi karyawan</h2>
+              <h2 id="staff-title">Profil tim</h2>
               <p class="section-sub">
                 Divisi teknis dan pendamping lapangan yang menangani layanan
                 harian Wirabuana.
