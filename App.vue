@@ -547,6 +547,40 @@ const userReviews = ref(readSavedReviews());
 const allReviews = computed(() => [...userReviews.value, ...testimonials]);
 const reviewForm = ref({ name: "", area: "", quote: "" });
 const reviewBusy = ref(false);
+const showHomeReviewForm = ref(false);
+const reviewPage = ref(0);
+const reviewPaused = ref(false);
+
+const reviewPages = computed(() => {
+  const list = allReviews.value;
+  const pages: Array<typeof list> = [];
+  for (let i = 0; i < list.length; i += 3) {
+    pages.push(list.slice(i, i + 3));
+  }
+  return pages.length ? pages : [[]];
+});
+
+const visibleHomeReviews = computed(
+  () => reviewPages.value[reviewPage.value % reviewPages.value.length] || [],
+);
+
+watch(
+  () => !path.value && reviewPages.value.length > 1,
+  (enabled, _, cleanup) => {
+    if (!enabled) {
+      reviewPage.value = 0;
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      if (!reviewPaused.value && !document.hidden) {
+        reviewPage.value = (reviewPage.value + 1) % reviewPages.value.length;
+      }
+    }, 5500);
+    cleanup(() => window.clearInterval(id));
+  },
+  { immediate: true },
+);
 
 async function submitReview() {
   const { name, area, quote } = reviewForm.value;
@@ -572,6 +606,8 @@ async function submitReview() {
     localStorage.setItem("wb_reviews", JSON.stringify(userReviews.value));
   } catch {}
   reviewForm.value = { name: "", area: "", quote: "" };
+  reviewPage.value = 0;
+  showHomeReviewForm.value = false;
   notice.value = "Terima kasih, ulasan Anda sudah ditampilkan.";
   reviewBusy.value = false;
 }
@@ -1096,38 +1132,121 @@ watch(
             <section
               class="wb-band wb-testimonials"
               aria-labelledby="testimonials-title"
+              @mouseenter="reviewPaused = true"
+              @mouseleave="reviewPaused = false"
+              @focusin="reviewPaused = true"
+              @focusout="reviewPaused = false"
             >
               <div class="spread wb-band-head">
                 <div>
                   <p class="wb-section-kicker">Ulasan klien</p>
                   <h2 id="testimonials-title">Testimoni pelanggan</h2>
                 </div>
-                <RouterLink class="wb-inline-link" to="/bantuan#ulasan"
-                  >Tulis ulasan</RouterLink
+                <button
+                  type="button"
+                  class="wb-review-toggle"
+                  @click="showHomeReviewForm = !showHomeReviewForm"
                 >
+                  {{ showHomeReviewForm ? "Tutup form" : "Tulis ulasan" }}
+                </button>
               </div>
-              <div class="wb-testimonials-grid">
-                <blockquote
-                  v-for="item in allReviews.slice(0, 3)"
-                  :key="item.name + item.quote"
-                  class="wb-testimonial-card"
+
+              <Transition name="wb-flow-fade">
+                <form
+                  v-if="showHomeReviewForm"
+                  class="wb-home-review-form"
+                  @submit.prevent="submitReview"
                 >
-                  <span class="wb-quote-mark" aria-hidden="true">“</span>
-                  <p>{{ item.quote }}</p>
-                  <div class="wb-testimonial-author">
-                    <span class="wb-author-avatar" aria-hidden="true">{{
-                      item.name
-                        .split(" ")
-                        .slice(0, 2)
-                        .map((w) => w[0])
-                        .join("")
-                    }}</span>
-                    <div>
-                      <strong>{{ item.name }}</strong>
-                      <small>{{ item.area }}</small>
-                    </div>
+                  <div class="wb-wiz-grid-2">
+                    <label class="wb-wiz-field">
+                      <span>Nama Anda</span>
+                      <input
+                        v-model.trim="reviewForm.name"
+                        type="text"
+                        required
+                        placeholder="Contoh: Andi Pratama"
+                        autocomplete="name"
+                      />
+                    </label>
+                    <label class="wb-wiz-field">
+                      <span>Area / Instansi</span>
+                      <input
+                        v-model.trim="reviewForm.area"
+                        type="text"
+                        placeholder="Contoh: Balikpapan Utara / SMKN 1"
+                      />
+                    </label>
                   </div>
-                </blockquote>
+                  <label class="wb-wiz-field">
+                    <span>Ulasan layanan</span>
+                    <textarea
+                      v-model.trim="reviewForm.quote"
+                      rows="3"
+                      required
+                      placeholder="Ceritakan pengalaman Anda menggunakan layanan Wirabuana..."
+                    ></textarea>
+                  </label>
+                  <div class="wb-home-review-actions">
+                    <button
+                      type="button"
+                      class="wb-wiz-btn-back"
+                      @click="showHomeReviewForm = false"
+                    >
+                      Batal
+                    </button>
+                    <button
+                      type="submit"
+                      class="wb-wiz-btn-next"
+                      :disabled="reviewBusy"
+                    >
+                      Kirim ulasan
+                    </button>
+                  </div>
+                </form>
+              </Transition>
+
+              <Transition name="wb-flow-fade" mode="out-in">
+                <div :key="reviewPage" class="wb-testimonials-grid">
+                  <blockquote
+                    v-for="item in visibleHomeReviews"
+                    :key="item.name + item.quote"
+                    class="wb-testimonial-card"
+                  >
+                    <span class="wb-quote-mark" aria-hidden="true">“</span>
+                    <p>{{ item.quote }}</p>
+                    <div class="wb-testimonial-author">
+                      <span class="wb-author-avatar" aria-hidden="true">{{
+                        item.name
+                          .split(" ")
+                          .slice(0, 2)
+                          .map((w) => w[0])
+                          .join("")
+                      }}</span>
+                      <div>
+                        <strong>{{ item.name }}</strong>
+                        <small>{{ item.area }}</small>
+                      </div>
+                    </div>
+                  </blockquote>
+                </div>
+              </Transition>
+
+              <div
+                v-if="reviewPages.length > 1"
+                class="wb-flow-dots"
+                role="tablist"
+                aria-label="Halaman testimoni pelanggan"
+              >
+                <button
+                  v-for="(_, idx) in reviewPages"
+                  :key="idx"
+                  type="button"
+                  role="tab"
+                  :aria-selected="reviewPage === idx"
+                  :aria-label="'Halaman ulasan ' + (idx + 1)"
+                  :class="['wb-flow-dot', { active: reviewPage === idx }]"
+                  @click="reviewPage = idx"
+                ></button>
               </div>
             </section>
 
