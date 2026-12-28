@@ -28,7 +28,6 @@ import MetricsChart from "./MetricsChart.vue";
 import Assistant from "./Assistant.vue";
 import ProcessFlow from "./ProcessFlow.vue";
 import HelpComplaint from "./HelpComplaint.vue";
-import ChatWidget from "./ChatWidget.vue";
 import { buildWaUrl, serviceWaMessage, productRowToWa } from "./whatsapp.ts";
 import logo from "./wirabuana.png";
 import mark from "./media/wb-mark.png";
@@ -671,12 +670,11 @@ watch(
                       : titles[key]
                 }}</RouterLink>
               </template>
-              <a
+              <RouterLink
                 class="btn accent nav-cta"
-                :href="whatsapp"
-                target="_blank"
-                rel="noopener noreferrer"
-                >WhatsApp</a
+                to="/asisten"
+                @click="close"
+                >Asisten</RouterLink
               >
             </div>
           </nav>
@@ -1551,7 +1549,6 @@ watch(
           </div>
         </div>
       </footer>
-      <ChatWidget v-if="path !== 'asisten'" />
     </template>
   </div>
 </template>
