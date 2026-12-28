@@ -923,38 +923,84 @@ watch(
               <p class="wb-section-kicker">Akses cepat</p>
               <h2 id="quick-access-title">Informasi yang sering dibutuhkan.</h2>
               <div class="wb-quick-grid">
-                <RouterLink to="/asisten" class="wb-quick-card dark">
-                  <span class="wb-quick-tag">Asisten Virtual</span>
-                  <h3>Tanya Asisten Wirabuana</h3>
-                  <p>
-                    Konsultasi cepat seputar layanan servis, jaringan, cara PO,
-                    SIPLah, dan syarat PKL 24 jam.
-                  </p>
-                  <span class="wb-quick-cta">Buka Asisten</span>
+                <RouterLink to="/asisten" class="wb-sig-card wb-quick-sig">
+                  <div class="wb-sig-inset compact">
+                    <div class="wb-sig-head">
+                      <span class="wb-sig-icon" aria-hidden="true">01</span>
+                      <div class="wb-sig-title">
+                        <h3>Asisten Wirabuana</h3>
+                        <small>Chatbot 24 jam</small>
+                        <span class="wb-sig-pill">Buka Asisten</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wb-sig-tray">
+                    <p>
+                      Konsultasi cepat seputar layanan servis, jaringan, cara
+                      PO, SIPLah, dan syarat PKL.
+                    </p>
+                    <span class="wb-sig-link">Buka halaman Asisten →</span>
+                  </div>
                 </RouterLink>
-                <RouterLink to="/proyek" class="wb-quick-card">
-                  <h3>Portofolio Proyek</h3>
-                  <p>
-                    Data center Unmul, Kominfo Kaltim, PLN, Balai Karantina,
-                    Adaro, hingga IP Camera 15 km.
-                  </p>
-                  <span class="wb-quick-link">Lihat proyek</span>
+
+                <RouterLink to="/proyek" class="wb-sig-card wb-quick-sig">
+                  <div class="wb-sig-inset compact">
+                    <div class="wb-sig-head">
+                      <span class="wb-sig-icon" aria-hidden="true">02</span>
+                      <div class="wb-sig-title">
+                        <h3>Portofolio Proyek</h3>
+                        <small>17 proyek selesai</small>
+                        <span class="wb-sig-pill">Lihat proyek</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wb-sig-tray">
+                    <p>
+                      Data center Unmul, Kominfo Kaltim, PLN, Balai Karantina,
+                      Adaro, hingga IP Camera 15 km.
+                    </p>
+                    <span class="wb-sig-link">Lihat portofolio →</span>
+                  </div>
                 </RouterLink>
-                <RouterLink to="/magang" class="wb-quick-card">
-                  <h3>Arsip Magang &amp; PKL</h3>
-                  <p>
-                    Dokumentasi Prakerin SMK berdasarkan sekolah, angkatan, dan
-                    album kegiatan sejak 2019.
-                  </p>
-                  <span class="wb-quick-link">Buka arsip PKL</span>
+
+                <RouterLink to="/magang" class="wb-sig-card wb-quick-sig">
+                  <div class="wb-sig-inset compact">
+                    <div class="wb-sig-head">
+                      <span class="wb-sig-icon" aria-hidden="true">03</span>
+                      <div class="wb-sig-title">
+                        <h3>Arsip Magang &amp; PKL</h3>
+                        <small>Program sejak 2019</small>
+                        <span class="wb-sig-pill">Buka arsip</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wb-sig-tray">
+                    <p>
+                      Dokumentasi Prakerin SMK berdasarkan sekolah, angkatan,
+                      dan album kegiatan.
+                    </p>
+                    <span class="wb-sig-link">Lihat arsip PKL →</span>
+                  </div>
                 </RouterLink>
-                <RouterLink to="/bantuan" class="wb-quick-card">
-                  <h3>Pusat Bantuan Auto-WA</h3>
-                  <p>
-                    Laporkan gangguan jaringan, perangkat, atau CCTV dengan
-                    format pesan WhatsApp siap kirim.
-                  </p>
-                  <span class="wb-quick-link">Laporkan kendala</span>
+
+                <RouterLink to="/bantuan" class="wb-sig-card wb-quick-sig">
+                  <div class="wb-sig-inset compact">
+                    <div class="wb-sig-head">
+                      <span class="wb-sig-icon" aria-hidden="true">04</span>
+                      <div class="wb-sig-title">
+                        <h3>Pusat Bantuan</h3>
+                        <small>Keluhan Auto-WA</small>
+                        <span class="wb-sig-pill">Laporkan</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wb-sig-tray">
+                    <p>
+                      Laporkan gangguan jaringan, perangkat, atau CCTV dengan
+                      format pesan WhatsApp siap kirim.
+                    </p>
+                    <span class="wb-sig-link">Buka pusat bantuan →</span>
+                  </div>
                 </RouterLink>
               </div>
             </section>

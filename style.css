@@ -6502,3 +6502,44 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Compact signature cards for Quick Access 4-column grid */
+.wb-quick-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wb-sig-card,
+.wb-sig-card:hover {
+  text-decoration: none;
+}
+
+.wb-sig-inset.compact {
+  min-height: 142px;
+  padding: 16px;
+}
+
+.wb-sig-inset.compact .wb-sig-icon {
+  width: 44px;
+  height: 44px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+
+.wb-sig-inset.compact .wb-sig-title h3 {
+  font-size: 16px;
+  color: #000000;
+  margin: 0 0 2px;
+  line-height: 1.2;
+}
+
+@media (max-width: 1120px) {
+  .wb-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .wb-quick-grid {
+    grid-template-columns: 1fr;
+  }
+}
