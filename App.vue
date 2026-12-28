@@ -2,6 +2,7 @@
 import { ref, computed, watch, nextTick } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
+  api,
   list,
   find,
   cover,
@@ -458,6 +459,113 @@ const testimonials = [
       "Layanan perbaikan jaringan internet untuk usaha saya sangat memuaskan. Timnya profesional dan komunikatif.",
   },
 ];
+
+const orgChart = {
+  director: {
+    role: "Pimpinan / Direktur",
+    unit: "CV. Wirabuana Network Solution",
+    holder: "Pimpinan Operasional (Pak Hengky)",
+  },
+  divisions: [
+    {
+      role: "Kepala Unit Komputer",
+      unit: "Wirabuana Computer",
+      tasks: "Servis on-site laptop/PC/printer, pengadaan hardware & SIPLah",
+    },
+    {
+      role: "Kepala Unit Jaringan",
+      unit: "Wirabuana Network Solution",
+      tasks:
+        "Instalasi LAN/WAN, MikroTik, server data center, CCTV & Managed Service",
+    },
+    {
+      role: "Administrasi & Pengadaan",
+      unit: "Operasional & Penawaran PO",
+      tasks: "Penawaran harga, dokumen PO/SIPLah, dan layanan pelanggan",
+    },
+    {
+      role: "Koordinator Pelatihan & PKL",
+      unit: "Training Center",
+      tasks: "Pembimbingan Prakerin SMK, Kerja Praktik, dan workshop teknis",
+    },
+  ],
+};
+
+const employeeCards = [
+  {
+    photo: team1,
+    name: "Tim Teknisi Perangkat",
+    role: "Divisi Wirabuana Computer",
+    focus:
+      "Perbaikan laptop, komputer desktop, printer, dan perawatan berkala.",
+  },
+  {
+    photo: team2,
+    name: "Tim Spesialis Jaringan",
+    role: "Divisi Wirabuana Network Solution",
+    focus:
+      "Perancangan LAN/WAN, konfigurasi router MikroTik, VLAN, dan server.",
+  },
+  {
+    photo: team3,
+    name: "Tim Instalasi Keamanan",
+    role: "Divisi CCTV, PABX & Tata Suara",
+    focus:
+      "Pemasangan CCTV, IP Camera point-to-point, dan Sound Class sekolah.",
+  },
+  {
+    photo: team4,
+    name: "Tim Pembimbing Lapangan",
+    role: "Divisi Pelatihan & Prakerin SMK",
+    focus: "Pendampingan siswa PKL/magang dan dokumentasi kegiatan lapangan.",
+  },
+];
+
+function readSavedReviews(): Array<{
+  name: string;
+  area: string;
+  quote: string;
+}> {
+  try {
+    const raw = JSON.parse(localStorage.getItem("wb_reviews") || "[]");
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+
+const userReviews = ref(readSavedReviews());
+const allReviews = computed(() => [...userReviews.value, ...testimonials]);
+const reviewForm = ref({ name: "", area: "", quote: "" });
+const reviewBusy = ref(false);
+
+async function submitReview() {
+  const { name, area, quote } = reviewForm.value;
+  if (!name.trim() || !quote.trim()) {
+    error.value = "Lengkapi nama dan ulasan Anda.";
+    return;
+  }
+  reviewBusy.value = true;
+  await api("submit", {
+    type: "Saran",
+    unit: units[2],
+    name: name.trim(),
+    contact: area.trim() || "Balikpapan",
+    text: "[Ulasan Pelanggan] " + quote.trim(),
+  });
+  const entry = {
+    name: name.trim(),
+    area: area.trim() || "Balikpapan",
+    quote: quote.trim(),
+  };
+  userReviews.value = [entry, ...userReviews.value];
+  try {
+    localStorage.setItem("wb_reviews", JSON.stringify(userReviews.value));
+  } catch {}
+  reviewForm.value = { name: "", area: "", quote: "" };
+  notice.value = "Terima kasih, ulasan Anda sudah ditampilkan.";
+  reviewBusy.value = false;
+}
 
 const featuredStories = [
   {
@@ -967,12 +1075,19 @@ watch(
               class="wb-band wb-testimonials"
               aria-labelledby="testimonials-title"
             >
-              <p class="wb-section-kicker">Ulasan klien</p>
-              <h2 id="testimonials-title">Testimoni pelanggan</h2>
+              <div class="spread wb-band-head">
+                <div>
+                  <p class="wb-section-kicker">Ulasan klien</p>
+                  <h2 id="testimonials-title">Testimoni pelanggan</h2>
+                </div>
+                <RouterLink class="wb-inline-link" to="/bantuan#ulasan"
+                  >Tulis ulasan</RouterLink
+                >
+              </div>
               <div class="wb-testimonials-grid">
                 <blockquote
-                  v-for="item in testimonials"
-                  :key="item.name"
+                  v-for="item in allReviews.slice(0, 3)"
+                  :key="item.name + item.quote"
                   class="wb-testimonial-card"
                 >
                   <p>"{{ item.quote }}"</p>
@@ -1273,6 +1388,71 @@ watch(
               </section>
             </div>
             <LogoMeaning class="section-block bordered" />
+            <section
+              id="struktur"
+              class="section-block bordered wb-org-section"
+              aria-labelledby="org-title"
+            >
+              <p class="wb-section-kicker">Organisasi</p>
+              <h2 id="org-title">Struktur organisasi perusahaan</h2>
+              <p class="section-sub">
+                Pembagian koordinasi operasional di CV. Wirabuana Network
+                Solution Balikpapan.
+              </p>
+              <div class="wb-org-chart">
+                <div class="wb-org-root">
+                  <span class="wb-org-tag">{{ orgChart.director.unit }}</span>
+                  <h3>{{ orgChart.director.role }}</h3>
+                  <small>{{ orgChart.director.holder }}</small>
+                </div>
+                <div class="wb-org-trunk" aria-hidden="true"></div>
+                <div class="wb-org-branches">
+                  <div
+                    v-for="div in orgChart.divisions"
+                    :key="div.role"
+                    class="wb-org-node"
+                  >
+                    <small>{{ div.unit }}</small>
+                    <h3>{{ div.role }}</h3>
+                    <p>{{ div.tasks }}</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section
+              id="tim"
+              class="section-block bordered wb-staff-section"
+              aria-labelledby="staff-title"
+            >
+              <p class="wb-section-kicker">Sumber daya manusia</p>
+              <h2 id="staff-title">Profil tim &amp; dokumentasi karyawan</h2>
+              <p class="section-sub">
+                Divisi teknis dan pendamping lapangan yang menangani layanan
+                harian Wirabuana.
+              </p>
+              <div class="wb-staff-grid">
+                <article
+                  v-for="emp in employeeCards"
+                  :key="emp.name"
+                  class="wb-staff-card"
+                >
+                  <div class="wb-staff-photo">
+                    <img
+                      :src="emp.photo"
+                      :alt="emp.name"
+                      width="320"
+                      height="240"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="wb-staff-body">
+                    <small>{{ emp.role }}</small>
+                    <h3>{{ emp.name }}</h3>
+                    <p>{{ emp.focus }}</p>
+                  </div>
+                </article>
+              </div>
+            </section>
             <section class="section-block bordered wb-values-section">
               <div class="two">
                 <div>
@@ -1383,7 +1563,74 @@ watch(
             :kind="path === 'proyek' ? 'Proyek' : 'Kemitraan'"
           />
           <template v-else-if="path === 'bantuan'">
+            <ProcessFlow mode="bantuan" />
             <HelpComplaint />
+            <section
+              id="ulasan"
+              class="section-block bordered wb-reviews-section"
+              aria-labelledby="reviews-heading"
+            >
+              <p class="wb-section-kicker">Ulasan pelanggan</p>
+              <h2 id="reviews-heading">Ulasan &amp; testimoni layanan</h2>
+              <p class="section-sub">
+                Bagikan pengalaman Anda menggunakan layanan servis, instalasi
+                jaringan, CCTV, atau pengadaan di CV. Wirabuana Network
+                Solution.
+              </p>
+              <div class="wb-reviews-layout">
+                <form class="wb-review-form" @submit.prevent="submitReview">
+                  <h3>Tulis ulasan Anda</h3>
+                  <label
+                    >Nama
+                    <input
+                      v-model.trim="reviewForm.name"
+                      type="text"
+                      required
+                      placeholder="Nama Anda"
+                      autocomplete="name"
+                    />
+                  </label>
+                  <label
+                    >Area / Instansi
+                    <input
+                      v-model.trim="reviewForm.area"
+                      type="text"
+                      placeholder="Contoh: Balikpapan Utara / SMKN 1"
+                    />
+                  </label>
+                  <label
+                    >Ulasan layanan
+                    <textarea
+                      v-model.trim="reviewForm.quote"
+                      rows="3"
+                      required
+                      placeholder="Ceritakan pengalaman Anda menggunakan layanan Wirabuana..."
+                    ></textarea>
+                  </label>
+                  <button
+                    type="submit"
+                    class="btn accent"
+                    :disabled="reviewBusy"
+                  >
+                    Kirim ulasan
+                  </button>
+                </form>
+
+                <div class="wb-reviews-list">
+                  <blockquote
+                    v-for="item in allReviews"
+                    :key="item.name + item.quote"
+                    class="wb-testimonial-card"
+                  >
+                    <p>"{{ item.quote }}"</p>
+                    <footer>
+                      <strong>{{ item.name }}</strong>
+                      <small>{{ item.area }}</small>
+                    </footer>
+                  </blockquote>
+                </div>
+              </div>
+            </section>
             <div class="section-block bordered">
               <h2>Panduan &amp; pertanyaan umum</h2>
               <p class="section-sub">
