@@ -392,14 +392,18 @@ const smdSchools: PartnerCard[] = [
 ];
 
 const allPartners = [...businessList, ...bppSchools, ...smdSchools];
-const activeGroup = ref<"all" | "bisnis" | "bpp" | "smd">("all");
+const educationCount = bppSchools.length + smdSchools.length;
+const activeGroup = ref<"all" | "bisnis" | "pendidikan">("all");
 const query = ref("");
 
 const filteredPartners = computed(() => {
   const q = query.value.trim().toLowerCase();
   return allPartners.filter((p) => {
     const matchGroup =
-      activeGroup.value === "all" || p.group === activeGroup.value;
+      activeGroup.value === "all" ||
+      (activeGroup.value === "bisnis" && p.group === "bisnis") ||
+      (activeGroup.value === "pendidikan" &&
+        (p.group === "bpp" || p.group === "smd"));
     const matchText =
       !q || (p.name + " " + p.city + " " + p.badge).toLowerCase().includes(q);
     return matchGroup && matchText;
@@ -451,30 +455,43 @@ function mapsUrl(p: PartnerCard) {
         <button
           type="button"
           role="tab"
-          :aria-selected="activeGroup === 'bpp'"
-          :class="['wb-flow-tab', { active: activeGroup === 'bpp' }]"
-          @click="activeGroup = 'bpp'"
+          :aria-selected="activeGroup === 'pendidikan'"
+          :class="['wb-flow-tab', { active: activeGroup === 'pendidikan' }]"
+          @click="activeGroup = 'pendidikan'"
         >
-          Pendidikan Balikpapan ({{ bppSchools.length }})
-        </button>
-        <button
-          type="button"
-          role="tab"
-          :aria-selected="activeGroup === 'smd'"
-          :class="['wb-flow-tab', { active: activeGroup === 'smd' }]"
-          @click="activeGroup = 'smd'"
-        >
-          Samarinda &amp; Tenggarong ({{ smdSchools.length }})
+          Pendidikan ({{ educationCount }})
         </button>
       </div>
 
-      <input
-        v-model="query"
-        type="search"
-        class="wb-partner-search"
-        placeholder="Cari nama mitra atau sekolah..."
-        aria-label="Cari nama mitra"
-      />
+      <form class="filters" @submit.prevent>
+        <input
+          v-model="query"
+          type="search"
+          placeholder="Cari nama mitra atau sekolah..."
+          aria-label="Cari nama mitra"
+        />
+        <button
+          type="submit"
+          class="wb-icon-search-btn"
+          aria-label="Cari mitra"
+          title="Cari mitra"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
+      </form>
     </div>
 
     <p v-if="!filteredPartners.length" class="empty-note">

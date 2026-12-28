@@ -181,14 +181,6 @@ function apply(filter = query.value.filter) {
         aria-label="Cari nama"
         v-model="search"
       />
-      <select
-        aria-label="Tahun kegiatan"
-        :value="query.filter || ''"
-        @change="apply(($event.target as HTMLSelectElement).value)"
-      >
-        <option value="">Semua tahun</option>
-        <option v-for="year in years" :key="year">{{ year }}</option>
-      </select>
       <button
         type="submit"
         class="wb-icon-search-btn"
