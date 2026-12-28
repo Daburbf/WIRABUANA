@@ -6693,3 +6693,100 @@ h3 {
 .wb-folder-link:hover {
   color: #ffffff;
 }
+
+/* Widened 4-corner floating LogoMeaning layout without bottom bar */
+.logo-quad-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 36px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.logo-quad-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.logo-quad-col.left {
+  align-items: flex-end;
+  text-align: left;
+}
+
+.logo-quad-col.right {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.logo-quad-col .logo-note {
+  max-width: 320px;
+}
+
+.logo-note code {
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hl-orange,
+.hl-dark {
+  white-space: nowrap;
+}
+
+.logo-center-art.quad {
+  padding: 72px 44px;
+}
+
+.logo-center-art.quad .logo-arrow {
+  width: 72px;
+  height: 56px;
+}
+
+.logo-arrow.arrow-tl {
+  top: 12px;
+  left: -14px;
+  color: #000000;
+}
+
+.logo-arrow.arrow-tr {
+  top: 12px;
+  right: -14px;
+  color: #e85002;
+}
+
+.logo-arrow.arrow-bl {
+  bottom: 12px;
+  left: -14px;
+  color: #000000;
+}
+
+.logo-arrow.arrow-br {
+  bottom: 12px;
+  right: -14px;
+  color: #e85002;
+}
+
+@media (max-width: 900px) {
+  .logo-quad-stage {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .logo-quad-col,
+  .logo-quad-col.left,
+  .logo-quad-col.right {
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .logo-quad-col .logo-note {
+    max-width: 100%;
+  }
+
+  .logo-center-art.quad {
+    padding: 16px 0;
+  }
+}
