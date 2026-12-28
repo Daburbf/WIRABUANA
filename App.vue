@@ -1084,8 +1084,6 @@ watch(
               </div>
             </section>
 
-            <LogoMeaning class="wb-band" />
-
             <section
               class="wb-band wb-testimonials"
               aria-labelledby="testimonials-title"
@@ -1511,71 +1509,6 @@ watch(
                 <RouterLink class="btn accent" to="/kemitraan"
                   >Buka Riwayat Kerja Sama</RouterLink
                 >
-              </div>
-            </section>
-            <section class="section-block bordered wb-contact-card">
-              <p class="wb-section-kicker">Jadwal layanan</p>
-              <h2>Jam operasional</h2>
-              <HoursCalendar class="wb-cal-inline" />
-            </section>
-            <section class="section-block bordered business">
-              <p class="wb-section-kicker">Unit operasional</p>
-              <h2>Unit usaha</h2>
-              <div class="wb-unit-logo-grid">
-                <RouterLink
-                  v-for="(unit, n) in units.slice(0, 2)"
-                  :key="unit"
-                  :to="{
-                    path: '/layanan',
-                    hash: n ? '#jaringan' : '#komputer',
-                  }"
-                  class="wb-sig-card"
-                >
-                  <div class="wb-unit-logo-stage">
-                    <img
-                      v-if="cover(list('Identitas')[n])"
-                      class="wb-unit-brand-img"
-                      :src="'/foto/' + cover(list('Identitas')[n])?.id"
-                      :alt="unit"
-                      loading="lazy"
-                    />
-                    <img
-                      v-else-if="n === 1"
-                      class="wb-unit-brand-img"
-                      :src="logo"
-                      width="1024"
-                      height="144"
-                      alt="Logo Wirabuana Network Solution"
-                      loading="lazy"
-                    />
-                    <div v-else class="wb-comp-lockup">
-                      <img
-                        :src="mark"
-                        width="225"
-                        height="144"
-                        alt="Logo Wirabuana Computer"
-                        loading="lazy"
-                      />
-                      <div>
-                        <strong>WIRABUANA</strong>
-                        <span>COMPUTER</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="wb-sig-tray">
-                    <h3 class="wb-unit-card-title">{{ unit }}</h3>
-                    <p>
-                      {{
-                        n
-                          ? "Perancangan dan pemasangan jaringan LAN, Wi-Fi, server, dan CCTV sesuai kondisi bangunan Anda."
-                          : "Pengadaan komputer, perbaikan laptop dan printer, serta perawatan perangkat."
-                      }}
-                    </p>
-                    <span class="wb-sig-link"
-                      >Lihat layanan {{ n ? "jaringan" : "komputer" }} →</span
-                    >
-                  </div>
-                </RouterLink>
               </div>
             </section>
           </article>
