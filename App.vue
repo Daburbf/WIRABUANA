@@ -74,7 +74,7 @@ const unitDoors = [
     desc: "Servis on-site laptop, komputer, dan printer, pengadaan hardware/software, SIPLah eCatalogue, serta pembuatan website.",
     tags: ["Servis On-Site", "Pengadaan", "SIPLah"],
     meta: "5 layanan utama",
-    to: "/layanan#komputer",
+    to: "/layanan-komputer",
   },
   {
     code: "UNIT 02",
@@ -84,7 +84,7 @@ const unitDoors = [
     desc: "Perancangan jaringan LAN/WAN, konfigurasi MikroTik, server & data center, instalasi CCTV, PABX, dan Managed Service 24/7.",
     tags: ["LAN & Wi-Fi", "CCTV", "Data Center"],
     meta: "5 layanan utama",
-    to: "/layanan#jaringan",
+    to: "/layanan-jaringan",
   },
   {
     code: "PROGRAM 03",
@@ -198,7 +198,10 @@ function submitHeroSearch() {
 const titles: Row = {
   "": "Beranda",
   tentang: "Tentang Kami",
-  layanan: "Layanan",
+  layanan: "Semua Layanan",
+  "layanan-komputer": "Wirabuana Computer",
+  "layanan-jaringan": "Wirabuana Network Solution",
+  pengadaan: "Pengadaan Perangkat",
   pesan: "Pemesanan Layanan",
   proyek: "Proyek Instalasi",
   magang: "Magang & PKL",
@@ -217,11 +220,12 @@ const titles: Row = {
 };
 
 const menus: Row = {
+  Layanan: ["layanan-komputer", "layanan-jaringan", "pengadaan"],
   Arsip: ["proyek", "kemitraan", "magang"],
   Bantuan: ["bantuan", "keluhan", "saran"],
 };
 
-const navKeys = ["", "tentang", "layanan", "Arsip", "Bantuan"];
+const navKeys = ["", "tentang", "Layanan", "Arsip", "Bantuan"];
 
 const copyrightYear = new Intl.DateTimeFormat("id-ID", {
   year: "numeric",
@@ -1206,27 +1210,38 @@ watch(
           >
             <h1>{{ titles[path] || "Halaman tidak ditemukan" }}</h1>
           </div>
-          <template v-if="path === 'layanan'">
-            <ProcessFlow mode="layanan" />
+          <template
+            v-if="
+              path === 'layanan' ||
+              path === 'layanan-komputer' ||
+              path === 'layanan-jaringan' ||
+              path === 'pengadaan'
+            "
+          >
+            <ProcessFlow
+              :mode="
+                path === 'layanan-komputer'
+                  ? 'komputer'
+                  : path === 'layanan-jaringan'
+                    ? 'jaringan'
+                    : path === 'pengadaan'
+                      ? 'pengadaan'
+                      : 'layanan'
+              "
+            />
 
             <section
-              v-for="(unit, n) in units.slice(0, 2)"
-              :key="unit"
-              :id="n ? 'jaringan' : 'komputer'"
+              v-if="path === 'layanan' || path === 'layanan-komputer'"
+              id="komputer"
               class="wb-service-section"
             >
               <div class="spread wb-band-head">
                 <div>
-                  <p class="wb-section-kicker">
-                    {{ n ? "UNIT 02 · INFRASTRUKTUR" : "UNIT 01 · PERANGKAT" }}
-                  </p>
-                  <h2>{{ unit }}</h2>
+                  <p class="wb-section-kicker">UNIT 01 · PERANGKAT</p>
+                  <h2>{{ units[0] }}</h2>
                   <p class="section-sub">
-                    {{
-                      n
-                        ? "Perancangan jaringan LAN/WAN, konfigurasi MikroTik, server, CCTV, dan pengelolaan jaringan terkelola."
-                        : "Servis on-site laptop, PC, dan printer, pengadaan perangkat, SIPLah sekolah, hingga pengembangan website."
-                    }}
+                    Servis on-site laptop, PC, dan printer, pengadaan perangkat,
+                    SIPLah sekolah, hingga pengembangan website.
                   </p>
                 </div>
               </div>
@@ -1234,7 +1249,7 @@ watch(
               <div class="wb-service-grid">
                 <RouterLink
                   v-for="(s, idx) in list('Layanan').filter(
-                    (r) => r.unit === unit,
+                    (r) => r.unit === units[0],
                   )"
                   :key="s.id"
                   :to="{ path: '/pesan', query: { id: s.id, kind: 'layanan' } }"
@@ -1255,7 +1270,48 @@ watch(
             </section>
 
             <section
-              v-if="products.length"
+              v-if="path === 'layanan' || path === 'layanan-jaringan'"
+              id="jaringan"
+              class="wb-service-section"
+            >
+              <div class="spread wb-band-head">
+                <div>
+                  <p class="wb-section-kicker">UNIT 02 · INFRASTRUKTUR</p>
+                  <h2>{{ units[1] }}</h2>
+                  <p class="section-sub">
+                    Perancangan jaringan LAN/WAN, konfigurasi MikroTik, server,
+                    CCTV, dan pengelolaan jaringan terkelola.
+                  </p>
+                </div>
+              </div>
+
+              <div class="wb-service-grid">
+                <RouterLink
+                  v-for="(s, idx) in list('Layanan').filter(
+                    (r) => r.unit === units[1],
+                  )"
+                  :key="s.id"
+                  :to="{ path: '/pesan', query: { id: s.id, kind: 'layanan' } }"
+                  class="wb-service-card"
+                >
+                  <div class="wb-service-card-top">
+                    <span class="wb-service-num">0{{ idx + 1 }}</span>
+                    <span class="wb-channel-arrow" aria-hidden="true">→</span>
+                  </div>
+                  <h3>{{ s.title }}</h3>
+                  <p>{{ s.text }}</p>
+                  <div class="wb-service-card-foot">
+                    <small v-if="s.location">{{ s.location }}</small>
+                    <span class="wb-service-cta">Pesan layanan →</span>
+                  </div>
+                </RouterLink>
+              </div>
+            </section>
+
+            <section
+              v-if="
+                (path === 'layanan' || path === 'pengadaan') && products.length
+              "
               id="produk"
               class="wb-service-section"
             >
@@ -1295,7 +1351,10 @@ watch(
               </div>
             </section>
 
-            <section class="wb-pkl-banner wb-siplah-banner">
+            <section
+              v-if="path === 'layanan' || path === 'pengadaan'"
+              class="wb-pkl-banner wb-siplah-banner"
+            >
               <div class="wb-pkl-banner-copy">
                 <p class="wb-pkl-kicker">SIPLah eCatalogue &amp; Instansi</p>
                 <h2>Pengadaan kebutuhan sekolah &amp; kantor</h2>

@@ -4,7 +4,8 @@ import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 export type FlowKey = "po" | "servis" | "survei" | "magang" | "bantuan";
 
 const props = defineProps<{
-  mode: "layanan" | "magang" | "bantuan";
+  mode:
+    "layanan" | "komputer" | "jaringan" | "pengadaan" | "magang" | "bantuan";
 }>();
 
 interface FlowStep {
@@ -164,7 +165,11 @@ const activeTab = ref<FlowKey>(
     ? "magang"
     : props.mode === "bantuan"
       ? "bantuan"
-      : "po",
+      : props.mode === "komputer"
+        ? "servis"
+        : props.mode === "jaringan"
+          ? "survei"
+          : "po",
 );
 const tabs: FlowKey[] = ["po", "servis", "survei"];
 const currentFlow = computed(() => flowsData[activeTab.value]);

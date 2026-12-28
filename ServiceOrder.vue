@@ -144,6 +144,13 @@ watch(
   },
 );
 
+const backToCatalog = computed(() =>
+  isProduct.value
+    ? "/pengadaan"
+    : isNetwork.value
+      ? "/layanan-jaringan"
+      : "/layanan-komputer",
+);
 const otherServices = computed(() =>
   list(isProduct.value ? "Produk" : "Layanan")
     .filter((r) => r.id !== selectedRow.value?.id)
@@ -265,8 +272,8 @@ async function submitOrder() {
         </div>
       </div>
       <div class="wb-order-hero-side">
-        <RouterLink class="wb-order-back" to="/layanan">
-          ← Kembali ke semua layanan
+        <RouterLink class="wb-order-back" :to="backToCatalog">
+          ← Kembali ke katalog
         </RouterLink>
       </div>
     </div>
@@ -534,7 +541,7 @@ async function submitOrder() {
           <p class="wb-section-kicker">Pilihan lainnya</p>
           <h2>{{ isProduct ? "Perangkat lainnya" : "Layanan lainnya" }}</h2>
         </div>
-        <RouterLink class="wb-inline-link" to="/layanan">
+        <RouterLink class="wb-inline-link" :to="backToCatalog">
           Lihat semua katalog
         </RouterLink>
       </div>
