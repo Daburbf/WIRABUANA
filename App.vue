@@ -1350,37 +1350,6 @@ watch(
                 </RouterLink>
               </div>
             </section>
-
-            <section
-              v-if="path === 'layanan' || path === 'pengadaan'"
-              class="wb-pkl-banner wb-siplah-banner"
-            >
-              <div class="wb-pkl-banner-copy">
-                <p class="wb-pkl-kicker">SIPLah eCatalogue &amp; Instansi</p>
-                <h2>Pengadaan kebutuhan sekolah &amp; kantor</h2>
-                <p>
-                  Melayani pengadaan komputer, server, jaringan internet, CCTV,
-                  speaker kelas, proyektor, printer, hingga perawatan berkala.
-                </p>
-                <ul class="wb-siplah-tags">
-                  <li v-for="item in schoolNeeds.slice(0, 8)" :key="item">
-                    {{ item }}
-                  </li>
-                </ul>
-              </div>
-              <RouterLink
-                class="wb-pkl-cta"
-                :to="{
-                  path: '/pesan',
-                  query: {
-                    service: 'Pengadaan Kebutuhan Sekolah (SIPLah)',
-                    unit: 'Wirabuana Computer',
-                  },
-                }"
-              >
-                Ajukan pengadaan →
-              </RouterLink>
-            </section>
           </template>
           <ServiceOrder v-else-if="path === 'pesan'" />
           <article v-else-if="path === 'tentang'" class="about">
