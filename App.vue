@@ -1448,30 +1448,9 @@ watch(
               </div>
             </section>
             <section class="section-block bordered wb-contact-card">
-              <h2>Lokasi &amp; jam operasional</h2>
-              <p>
-                {{
-                  p.address ||
-                  "Strat 2, RT 16 No. 28, Kel. Gunung Samarinda, Balikpapan Utara"
-                }}
-              </p>
+              <p class="wb-section-kicker">Jadwal layanan</p>
+              <h2>Jam operasional</h2>
               <HoursCalendar class="wb-cal-inline" />
-              <div class="actions">
-                <a
-                  class="btn accent"
-                  :href="whatsapp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Hubungi WhatsApp</a
-                >
-                <a
-                  class="btn plain"
-                  :href="contacts[2].url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Buka di Google Maps</a
-                >
-              </div>
             </section>
             <section class="section-block bordered business">
               <p class="wb-section-kicker">Unit operasional</p>
