@@ -1198,7 +1198,10 @@ watch(
             <span aria-hidden="true">/</span>
             <span>{{ titles[path] || "Tidak ditemukan" }}</span>
           </div>
-          <div v-if="path !== 'tentang'" class="spread page-head">
+          <div
+            v-if="path !== 'tentang' && path !== 'asisten'"
+            class="spread page-head"
+          >
             <h1>{{ titles[path] || "Halaman tidak ditemukan" }}</h1>
             <RouterLink
               v-if="path === 'layanan' && cartCount"
