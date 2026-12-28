@@ -4619,61 +4619,62 @@ footer.wb-footer {
 }
 
 /* Smooth black-orange-white header, footer, dropdown, and card polish */
-.wb-header {
+header.wb-header {
   background: #111316;
   border-bottom: 2px solid var(--brand-fill);
   overflow: visible;
   z-index: 100;
 }
 
-.wb-header .bar {
+header.wb-header .bar {
   overflow: visible;
 }
 
-.wb-header .brand-official {
+header.wb-header .brand-official {
   background: #ffffff;
   padding: 6px 12px;
   border-radius: 10px;
 }
 
-.wb-header .nav-center > a,
-.wb-header .dropdown > button {
+header.wb-header .nav-center > a,
+header.wb-header .dropdown > button {
   color: #f4f4f5;
   font-weight: 500;
 }
 
-.wb-header .nav-center > a:hover,
-.wb-header .nav-center > a.router-link-active,
-.wb-header .dropdown > button:hover,
-.wb-header .dropdown > button.active {
+header.wb-header .nav-center > a:hover,
+header.wb-header .nav-center > a.router-link-active,
+header.wb-header .dropdown > button:hover,
+header.wb-header .dropdown > button.active {
   color: var(--highlight);
 }
 
-.wb-header .toggle {
+header.wb-header .toggle {
   background: #1d2026;
   border-color: rgba(255, 255, 255, 0.2);
   color: #ffffff;
 }
 
-.wb-header .nav-cta {
+header.wb-header .nav-cta {
   background: var(--brand-fill);
   border-color: var(--brand-fill);
-  color: #ffffff !important;
+  color: #ffffff;
   border-radius: 10px;
   padding: 8px 18px;
   font-weight: 600;
 }
 
-.wb-header .nav-cta:hover {
+header.wb-header .nav-cta:hover {
   background: var(--brand-hover);
   border-color: var(--brand-hover);
+  color: #ffffff;
 }
 
-.wb-header .dropdown {
+header.wb-header .dropdown {
   position: relative;
 }
 
-.wb-header .submenu {
+header.wb-header .submenu {
   position: absolute;
   top: calc(100% + 12px);
   left: 0;
@@ -4690,7 +4691,7 @@ footer.wb-footer {
   gap: 2px;
 }
 
-.wb-header .submenu a {
+header.wb-header .submenu a {
   display: block;
   padding: 10px 14px;
   border-radius: 8px;
@@ -4701,8 +4702,8 @@ footer.wb-footer {
   white-space: nowrap;
 }
 
-.wb-header .submenu a:hover,
-.wb-header .submenu a.router-link-active {
+header.wb-header .submenu a:hover,
+header.wb-header .submenu a.router-link-active {
   background: var(--brand-soft);
   color: var(--brand);
 }
@@ -4757,34 +4758,34 @@ footer.wb-footer {
   border-color: var(--brand-fill);
 }
 
-.wb-footer {
+footer.wb-footer {
   background: #111316;
   color: #d4d4d8;
   border-top: 3px solid var(--brand-fill);
 }
 
-.wb-footer .brand-official {
+footer.wb-footer .brand-official {
   background: #ffffff;
   padding: 6px 12px;
   border-radius: 10px;
   width: fit-content;
 }
 
-.wb-footer-col strong {
+footer.wb-footer .wb-footer-col strong {
   color: #ffffff;
 }
 
-.wb-footer a,
-.wb-footer-address,
-.wb-footer-base small {
+footer.wb-footer a,
+footer.wb-footer .wb-footer-address,
+footer.wb-footer .wb-footer-base small {
   color: #d4d4d8;
 }
 
-.wb-footer a:hover {
+footer.wb-footer a:hover {
   color: var(--highlight);
 }
 
-.wb-footer-base {
+footer.wb-footer .wb-footer-base {
   border-top-color: rgba(255, 255, 255, 0.12);
 }
 
