@@ -212,6 +212,7 @@ const titles: Row = {
   status: "Cek Status",
   keluhan: "Keluhan",
   saran: "Kritik dan Saran",
+  ulasan: "Ulasan",
   servis: "Ajukan Servis",
   survei: "Minta Survei Jaringan",
   keranjang: "Daftar Permintaan",
@@ -222,7 +223,7 @@ const titles: Row = {
 const menus: Row = {
   Layanan: ["layanan-komputer", "layanan-jaringan", "pengadaan"],
   Arsip: ["proyek", "kemitraan", "magang"],
-  Bantuan: ["bantuan", "keluhan", "saran"],
+  Bantuan: ["bantuan", "keluhan", "saran", "ulasan"],
 };
 
 const navKeys = ["", "tentang", "Layanan", "Arsip", "Bantuan"];
@@ -1645,111 +1646,82 @@ watch(
           <template v-else-if="path === 'bantuan'">
             <ProcessFlow mode="bantuan" />
             <HelpComplaint />
-            <section
-              id="ulasan"
-              class="section-block bordered wb-reviews-section"
-              aria-labelledby="reviews-heading"
-            >
-              <p class="wb-section-kicker">Ulasan pelanggan</p>
-              <h2 id="reviews-heading">Ulasan &amp; testimoni layanan</h2>
-              <p class="section-sub">
-                Bagikan pengalaman Anda menggunakan layanan servis, instalasi
-                jaringan, CCTV, atau pengadaan di CV. Wirabuana Network
-                Solution.
-              </p>
-              <div class="wb-reviews-layout">
-                <form class="wb-review-form" @submit.prevent="submitReview">
-                  <h3>Tulis ulasan Anda</h3>
-                  <label
-                    >Nama
-                    <input
-                      v-model.trim="reviewForm.name"
-                      type="text"
-                      required
-                      placeholder="Nama Anda"
-                      autocomplete="name"
-                    />
-                  </label>
-                  <label
-                    >Area / Instansi
-                    <input
-                      v-model.trim="reviewForm.area"
-                      type="text"
-                      placeholder="Contoh: Balikpapan Utara / SMKN 1"
-                    />
-                  </label>
-                  <label
-                    >Ulasan layanan
-                    <textarea
-                      v-model.trim="reviewForm.quote"
-                      rows="3"
-                      required
-                      placeholder="Ceritakan pengalaman Anda menggunakan layanan Wirabuana..."
-                    ></textarea>
-                  </label>
-                  <button
-                    type="submit"
-                    class="btn accent"
-                    :disabled="reviewBusy"
-                  >
-                    Kirim ulasan
-                  </button>
-                </form>
-
-                <div class="wb-reviews-list">
-                  <blockquote
-                    v-for="item in allReviews"
-                    :key="item.name + item.quote"
-                    class="wb-testimonial-card"
-                  >
-                    <span class="wb-quote-mark" aria-hidden="true">“</span>
-                    <p>{{ item.quote }}</p>
-                    <div class="wb-testimonial-author">
-                      <span class="wb-author-avatar" aria-hidden="true">{{
-                        item.name
-                          .split(" ")
-                          .slice(0, 2)
-                          .map((w) => w[0])
-                          .join("")
-                      }}</span>
-                      <div>
-                        <strong>{{ item.name }}</strong>
-                        <small>{{ item.area }}</small>
-                      </div>
-                    </div>
-                  </blockquote>
-                </div>
-              </div>
-            </section>
-            <div class="section-block bordered">
-              <h2>Panduan &amp; pertanyaan umum</h2>
-              <p class="section-sub">
-                Cari panduan pemesanan PO, layanan on-site, SIPLah, garansi, dan
-                privasi.
-              </p>
-              <div class="filters single">
-                <input
-                  type="search"
-                  v-model="helpQuery"
-                  placeholder="Cari panduan (misalnya: garansi, SIPLah, servis, PO)"
-                  aria-label="Cari panduan"
-                />
-              </div>
-              <p v-if="!guides.length" class="empty-note">
-                Tidak ada panduan yang cocok dengan pencarian "{{ helpQuery }}".
-              </p>
-              <details
-                v-for="g in guides"
-                :key="g.id"
-                :open="
-                  g === current || (!!helpQuery.trim() && guides.length <= 2)
-                "
-              >
-                <summary>{{ g.title }}</summary>
-                <p>{{ g.text }}</p>
-              </details>
-            </div>
           </template>
+          <section
+            v-else-if="path === 'ulasan'"
+            class="wb-reviews-page"
+            aria-labelledby="reviews-heading"
+          >
+            <p class="section-sub">
+              Bagikan pengalaman Anda menggunakan layanan servis, instalasi
+              jaringan, CCTV, atau pengadaan di CV. Wirabuana Network Solution.
+            </p>
+            <form class="wb-home-review-form" @submit.prevent="submitReview">
+              <p class="wb-wiz-eyebrow">TULIS ULASAN ANDA</p>
+              <div class="wb-wiz-grid-2">
+                <label class="wb-wiz-field">
+                  <span>Nama Anda</span>
+                  <input
+                    v-model.trim="reviewForm.name"
+                    type="text"
+                    required
+                    placeholder="Contoh: Andi Pratama"
+                    autocomplete="name"
+                  />
+                </label>
+                <label class="wb-wiz-field">
+                  <span>Area / Instansi</span>
+                  <input
+                    v-model.trim="reviewForm.area"
+                    type="text"
+                    placeholder="Contoh: Balikpapan Utara / SMKN 1"
+                  />
+                </label>
+              </div>
+              <label class="wb-wiz-field">
+                <span>Ulasan layanan</span>
+                <textarea
+                  v-model.trim="reviewForm.quote"
+                  rows="4"
+                  required
+                  placeholder="Ceritakan pengalaman Anda menggunakan layanan Wirabuana..."
+                ></textarea>
+              </label>
+              <div class="wb-home-review-actions">
+                <button
+                  type="submit"
+                  class="wb-wiz-btn-next"
+                  :disabled="reviewBusy"
+                >
+                  Kirim ulasan
+                </button>
+              </div>
+            </form>
+
+            <div class="wb-testimonials-grid">
+              <blockquote
+                v-for="item in allReviews"
+                :key="item.name + item.quote"
+                class="wb-testimonial-card"
+              >
+                <span class="wb-quote-mark" aria-hidden="true">“</span>
+                <p>{{ item.quote }}</p>
+                <div class="wb-testimonial-author">
+                  <span class="wb-author-avatar" aria-hidden="true">{{
+                    item.name
+                      .split(" ")
+                      .slice(0, 2)
+                      .map((w) => w[0])
+                      .join("")
+                  }}</span>
+                  <div>
+                    <strong>{{ item.name }}</strong>
+                    <small>{{ item.area }}</small>
+                  </div>
+                </div>
+              </blockquote>
+            </div>
+          </section>
           <Form
             v-else-if="
               [
