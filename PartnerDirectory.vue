@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import smkn1Server from "./media/partners/smkn1-server.jpg";
+import smkn1Bpp from "./media/partners/smkn1-bpp.jpg";
+import sman1Bpp from "./media/partners/sman1-bpp.jpg";
+import sman2Bpp from "./media/partners/sman2-bpp.jpg";
+import smpn1Bpp from "./media/partners/smpn1-bpp.jpg";
+import plazaBpp from "./media/partners/plaza-bpp.jpg";
+import kodamBpp from "./media/partners/kodam-bpp.jpg";
 import smkn1Ujian from "./media/partners/smkn1-ujian.jpg";
 import smkn5Mou from "./media/partners/smkn5-mou.jpg";
 import hotelInstall from "./media/partners/hotel-install.jpg";
@@ -53,7 +59,7 @@ const businessList: PartnerCard[] = [
     city: "Balikpapan",
     group: "bisnis",
     badge: "Komersial",
-    photo: lanImg,
+    photo: plazaBpp,
   },
   {
     name: "Dexa Medica Balikpapan",
@@ -95,7 +101,7 @@ const businessList: PartnerCard[] = [
     city: "Balikpapan",
     group: "bisnis",
     badge: "Instansi",
-    photo: monitorImg,
+    photo: kodamBpp,
   },
   {
     name: "United Tractor Balikpapan",
@@ -168,14 +174,14 @@ const bppSchools: PartnerCard[] = [
     city: "Balikpapan",
     group: "bpp",
     badge: "Pendidikan",
-    photo: cctvImg,
+    photo: sman2Bpp,
   },
   {
     name: "SMAN 6 Balikpapan",
     city: "Balikpapan",
     group: "bpp",
     badge: "Pendidikan",
-    photo: lanImg,
+    photo: sman1Bpp,
   },
   {
     name: "SMAN 7 Balikpapan",
@@ -189,7 +195,7 @@ const bppSchools: PartnerCard[] = [
     city: "Balikpapan",
     group: "bpp",
     badge: "Data Center & PKL",
-    photo: smkn1Server,
+    photo: smkn1Bpp,
   },
   {
     name: "SMKN 2 Balikpapan",
@@ -252,7 +258,7 @@ const bppSchools: PartnerCard[] = [
     city: "Balikpapan",
     group: "bpp",
     badge: "CCTV & Sound Class",
-    photo: cctvImg,
+    photo: smpn1Bpp,
   },
   {
     name: "SMPN 5 Balikpapan",

@@ -6,6 +6,19 @@ import wiring from "./media/kabel.jpg";
 import service from "./media/laptop.jpg";
 import equipment from "./media/lan.jpg";
 import computer from "./media/konfigurasi.jpg";
+import unmulImg from "./media/unmul.jpg";
+import smkn1Bpp from "./media/partners/smkn1-bpp.jpg";
+import smkn2Mikrotik from "./media/partners/smkn2-mikrotik.jpg";
+import smkn5Mou from "./media/partners/smkn5-mou.jpg";
+import smkKartika from "./media/partners/smk-kartika.jpg";
+import smkn4Smd from "./media/partners/smkn4-smd.jpg";
+import smkn10Smd from "./media/partners/smkn10-smd.jpg";
+import prakerinSmk from "./media/partners/prakerin-smk.jpg";
+import sepakuIpcam from "./media/partners/sepaku-ipcam.jpg";
+import sman2Bpp from "./media/partners/sman2-bpp.jpg";
+import smpn1Bpp from "./media/partners/smpn1-bpp.jpg";
+import plazaBpp from "./media/partners/plaza-bpp.jpg";
+import kodamBpp from "./media/partners/kodam-bpp.jpg";
 import { useRoute } from "vue-router";
 import { computed } from "vue";
 
@@ -21,10 +34,30 @@ const props = defineProps<{
 }>();
 
 const fallback = computed(() => {
-  if (route.path === "/magang") return computer;
+  const hay = (
+    props.title +
+    " " +
+    (props.topic || "") +
+    " " +
+    (props.description || "")
+  ).toLowerCase();
+  if (/smk negeri 1|smkn 1/.test(hay)) return smkn1Bpp;
+  if (/smk negeri 2|smkn 2/.test(hay)) return smkn2Mikrotik;
+  if (/smk negeri 5|smkn 5/.test(hay)) return smkn5Mou;
+  if (/smk negeri 6|smkn 6/.test(hay)) return prakerinSmk;
+  if (/kartika/.test(hay)) return smkKartika;
+  if (/smkn 4 samarinda/.test(hay)) return smkn4Smd;
+  if (/smkn 10 samarinda/.test(hay)) return smkn10Smd;
+  if (/sman 2 balikpapan/.test(hay)) return sman2Bpp;
+  if (/smpn 1 balikpapan/.test(hay)) return smpn1Bpp;
+  if (/mulawarman|unmul/.test(hay)) return unmulImg;
+  if (/kodam/.test(hay)) return kodamBpp;
+  if (/plaza balikpapan/.test(hay)) return plazaBpp;
+  if (/sepaku|karang jinawi/.test(hay)) return sepakuIpcam;
+  if (route.path === "/magang") return prakerinSmk;
   if (route.path === "/kemitraan") return service;
-  if (/cctv|kamera/i.test(props.topic || props.title)) return monitoring;
-  if (/server|data/i.test(props.topic || props.title)) return equipment;
+  if (/cctv|kamera/.test(hay)) return monitoring;
+  if (/server|data/.test(hay)) return equipment;
   return wiring;
 });
 
