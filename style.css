@@ -6064,3 +6064,102 @@ h3 {
   letter-spacing: 0.04em;
   color: #646464;
 }
+
+/* Alternating top-bottom horizontal rail timeline on desktop */
+@media (min-width: 1025px) {
+  .wb-rail-flow {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .wb-rail-flow::before {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .wb-rail-step {
+    display: grid;
+    grid-template-rows: 1fr 24px 1fr;
+    align-items: center;
+    justify-items: start;
+    min-height: 300px;
+  }
+
+  .wb-rail-step .wb-rail-top {
+    display: contents;
+  }
+
+  .wb-rail-step .wb-rail-dot {
+    grid-row: 2;
+    align-self: center;
+    justify-self: start;
+    margin-left: 14px;
+    z-index: 2;
+  }
+
+  .wb-rail-step .wb-rail-circle,
+  .wb-rail-step .wb-rail-dash {
+    display: none;
+  }
+
+  /* Odd steps (1, 3, 5) sit ABOVE the center axis */
+  .wb-rail-step:nth-child(odd) .wb-rail-body {
+    grid-row: 1;
+    align-self: end;
+    padding-bottom: 24px;
+    position: relative;
+  }
+
+  .wb-rail-step:nth-child(odd) .wb-rail-body::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    bottom: 0;
+    height: 18px;
+    border-left: 1.5px dashed var(--muted);
+  }
+
+  /* Even steps (2, 4) sit BELOW the center axis */
+  .wb-rail-step:nth-child(even) .wb-rail-body {
+    grid-row: 3;
+    align-self: start;
+    padding-top: 24px;
+    position: relative;
+  }
+
+  .wb-rail-step:nth-child(even) .wb-rail-body::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 0;
+    height: 18px;
+    border-left: 1.5px dashed var(--muted);
+  }
+
+  .wb-rail-step:nth-child(odd) .wb-rail-tag::before,
+  .wb-rail-step:nth-child(even) .wb-rail-tag::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .wb-rail-step:nth-child(odd) .wb-rail-tag::before {
+    background: #000000;
+  }
+
+  .wb-rail-step:nth-child(even) .wb-rail-tag::before {
+    background: #e85002;
+  }
+
+  .wb-rail-step:nth-child(odd) .wb-rail-dot {
+    background: #000000;
+  }
+
+  .wb-rail-step:nth-child(even) .wb-rail-dot {
+    background: #e85002;
+  }
+}
