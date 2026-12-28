@@ -5977,3 +5977,90 @@ footer.wb-footer {
     transition: none;
   }
 }
+
+/* Swiss-industrial editorial typography (Host Grotesk 500/600 display + Plus Jakarta Sans 400 body, inspired by Noteform Pitch) */
+h1,
+h2,
+h3 {
+  font-family:
+    "Host Grotesk",
+    "Plus Jakarta Sans",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+h2 {
+  font-weight: 500;
+  line-height: 1.16;
+}
+
+h3 {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.wb-band > h2,
+.wb-band-head h2,
+.section-block > h2,
+.wb-flow-head h2,
+.wb-help-split-panel h2,
+.wb-metrics-top h2 {
+  position: relative;
+  padding-left: 16px;
+}
+
+.wb-band > h2::before,
+.wb-band-head h2::before,
+.section-block > h2::before,
+.wb-flow-head h2::before,
+.wb-help-split-panel h2::before,
+.wb-metrics-top h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.14em;
+  bottom: 0.14em;
+  width: 3.5px;
+  border-radius: 2px;
+  background: #e85002;
+}
+
+.wb-metrics-card {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.wb-metric-cell:first-child {
+  background: #e85002;
+  color: #ffffff;
+}
+
+.wb-metric-cell:first-child small {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.wb-metric-cell:first-child strong {
+  color: #ffffff;
+}
+
+.wb-metric-cell strong {
+  font-family: "Host Grotesk", "Plus Jakarta Sans", sans-serif;
+  font-weight: 500;
+  font-size: clamp(32px, 3vw, 42px);
+  letter-spacing: -0.03em;
+}
+
+.wb-section-kicker {
+  font-family: "Host Grotesk", "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #646464;
+}
