@@ -2,6 +2,7 @@
 import { ref, computed } from "vue";
 import { whatsapp, notice, error } from "./client.ts";
 import { buildWaUrl, complaintWaMessage } from "./whatsapp.ts";
+import mark from "./media/wb-mark.png";
 
 const categories = [
   "Gangguan Jaringan / Wi-Fi",
@@ -10,6 +11,13 @@ const categories = [
   "Keluhan Layanan",
 ];
 
+const steps = [
+  { id: 1, title: "Data Pelapor" },
+  { id: 2, title: "Detail Kendala" },
+  { id: 3, title: "Ringkasan & WA" },
+];
+
+const step = ref(1);
 const selectedCategory = ref(categories[0]);
 const name = ref("");
 const institution = ref("");
@@ -27,6 +35,33 @@ const draftText = computed(() =>
 
 const waHref = computed(() => buildWaUrl(whatsapp.value, draftText.value));
 
+function nextStep() {
+  if (step.value === 1 && !name.value.trim()) {
+    error.value = "Mohon isi nama Anda terlebih dahulu.";
+    return;
+  }
+  if (step.value === 2 && !detail.value.trim()) {
+    error.value = "Mohon jelaskan kendala yang dialami.";
+    return;
+  }
+  error.value = "";
+  if (step.value < 3) step.value++;
+}
+
+function prevStep() {
+  error.value = "";
+  if (step.value > 1) step.value--;
+}
+
+function sendToWhatsApp() {
+  if (!name.value.trim() || !detail.value.trim()) {
+    error.value = "Lengkapi nama dan detail kendala sebelum mengirim.";
+    return;
+  }
+  window.open(waHref.value, "_blank", "noopener,noreferrer");
+  notice.value = "Membuka WhatsApp dengan pesan laporan Anda.";
+}
+
 async function copyDraft() {
   try {
     await navigator.clipboard.writeText(draftText.value);
@@ -39,89 +74,136 @@ async function copyDraft() {
 </script>
 
 <template>
-  <section class="wb-help-wa" aria-labelledby="help-wa-title">
-    <div class="wb-help-wa-head">
-      <h2 id="help-wa-title">Laporkan kendala langsung ke WhatsApp</h2>
-      <p>
-        Pilih jenis kendala dan lengkapi data singkat di bawah. Teks pesan
-        WhatsApp otomatis disusun agar tim teknis bisa langsung menindaklanjuti
-        di obrolan WhatsApp.
-      </p>
-    </div>
-
-    <div class="wb-help-wa-cats" role="radiogroup" aria-label="Jenis kendala">
-      <button
-        v-for="cat in categories"
-        :key="cat"
-        type="button"
-        role="radio"
-        :aria-checked="selectedCategory === cat"
-        :class="['wb-cat-btn', { active: selectedCategory === cat }]"
-        @click="selectedCategory = cat"
-      >
-        {{ cat }}
-      </button>
-    </div>
-
-    <div class="wb-help-wa-grid">
-      <div class="wb-help-wa-form">
-        <div class="two">
-          <label
-            >Nama Anda
-            <input
-              v-model.trim="name"
-              type="text"
-              placeholder="Contoh: Budi Santoso"
-              autocomplete="name"
-            />
-          </label>
-          <label
-            >Nama instansi / tempat
-            <input
-              v-model.trim="institution"
-              type="text"
-              placeholder="Contoh: SMKN 1 Balikpapan / Rumah"
-            />
-          </label>
+  <section class="wb-wiz-section" aria-labelledby="help-wa-title">
+    <div class="wb-wiz-card">
+      <aside class="wb-wiz-rail" aria-label="Tahapan laporan">
+        <div class="wb-wiz-brand">
+          <img :src="mark" width="225" height="144" alt="" />
+          <span>WIRABUANA</span>
         </div>
-        <label
-          >Lokasi / alamat
-          <input
-            v-model.trim="location"
-            type="text"
-            placeholder="Contoh: Gunung Samarinda, Balikpapan Utara"
-          />
-        </label>
-        <label
-          >Kendala jaringan atau perangkat
-          <textarea
-            v-model.trim="detail"
-            rows="3"
-            placeholder="Contoh: Wi-Fi ruang guru putus sejak pagi, lampu indikator router berkedip merah."
-          ></textarea>
-        </label>
-      </div>
-
-      <div class="wb-wa-preview">
-        <div class="wb-wa-preview-head">
-          <strong>Pratinjau pesan WhatsApp</strong>
-          <small>Siap dikirim, bisa diedit lagi di WhatsApp</small>
-        </div>
-        <pre class="wb-wa-preview-body">{{ draftText }}</pre>
-        <div class="actions">
-          <a
-            class="btn accent"
-            :href="waHref"
-            target="_blank"
-            rel="noopener noreferrer"
+        <h2 id="help-wa-title" class="wb-wiz-title">Laporkan kendala</h2>
+        <ol class="wb-wiz-steps">
+          <li
+            v-for="s in steps"
+            :key="s.id"
+            :class="[
+              'wb-wiz-step',
+              { done: step > s.id, active: step === s.id },
+            ]"
           >
-            Kirim ke WhatsApp
-          </a>
-          <button type="button" class="plain" @click="copyDraft">
-            Salin teks
-          </button>
+            <button type="button" class="wb-wiz-step-btn" @click="step = s.id">
+              <span class="wb-wiz-circle" aria-hidden="true">
+                <template v-if="step > s.id">✓</template>
+                <template v-else>{{ s.id }}</template>
+              </span>
+              <span class="wb-wiz-label">{{ s.title }}</span>
+            </button>
+          </li>
+        </ol>
+      </aside>
+
+      <form
+        class="wb-wiz-main"
+        @submit.prevent="step < 3 ? nextStep() : sendToWhatsApp()"
+      >
+        <div v-if="step === 1" class="wb-wiz-pane">
+          <p class="wb-wiz-eyebrow">DATA PELAPOR</p>
+          <div class="wb-wiz-grid-2">
+            <label class="wb-wiz-field">
+              <span>Nama Anda</span>
+              <input
+                v-model.trim="name"
+                type="text"
+                required
+                placeholder="Contoh: Budi Santoso"
+                autocomplete="name"
+              />
+            </label>
+            <label class="wb-wiz-field">
+              <span>Nama instansi / tempat</span>
+              <input
+                v-model.trim="institution"
+                type="text"
+                placeholder="Contoh: SMKN 1 Balikpapan / Rumah"
+              />
+            </label>
+          </div>
+
+          <p class="wb-wiz-eyebrow">LOKASI PENANGANAN</p>
+          <label class="wb-wiz-field">
+            <span>Alamat / area lokasi</span>
+            <input
+              v-model.trim="location"
+              type="text"
+              placeholder="Contoh: Gunung Samarinda, Balikpapan Utara"
+            />
+          </label>
         </div>
-      </div>
+
+        <div v-else-if="step === 2" class="wb-wiz-pane">
+          <p class="wb-wiz-eyebrow">KATEGORI KENDALA</p>
+          <div class="wb-wiz-cats" role="radiogroup" aria-label="Jenis kendala">
+            <button
+              v-for="cat in categories"
+              :key="cat"
+              type="button"
+              role="radio"
+              :aria-checked="selectedCategory === cat"
+              :class="['wb-wiz-cat', { active: selectedCategory === cat }]"
+              @click="selectedCategory = cat"
+            >
+              {{ cat }}
+            </button>
+          </div>
+
+          <p class="wb-wiz-eyebrow">URAIAN KENDALA</p>
+          <label class="wb-wiz-field">
+            <span>Jelaskan gangguan jaringan, perangkat, atau CCTV</span>
+            <textarea
+              v-model.trim="detail"
+              rows="4"
+              required
+              placeholder="Contoh: Wi-Fi ruang guru putus sejak pagi, lampu indikator router berkedip merah."
+            ></textarea>
+          </label>
+        </div>
+
+        <div v-else class="wb-wiz-pane">
+          <p class="wb-wiz-eyebrow">RINGKASAN PESAN WHATSAPP</p>
+          <p class="wb-wiz-hint">
+            Data yang Anda isi otomatis disusun ke format WhatsApp di bawah.
+            Klik tombol kirim untuk langsung membuka obrolan WhatsApp.
+          </p>
+          <pre class="wb-wiz-preview">{{ draftText }}</pre>
+        </div>
+
+        <div class="wb-wiz-footer">
+          <button
+            v-if="step > 1"
+            type="button"
+            class="wb-wiz-btn-back"
+            @click="prevStep"
+          >
+            Kembali
+          </button>
+          <div class="wb-wiz-footer-right">
+            <button
+              v-if="step === 3"
+              type="button"
+              class="wb-wiz-btn-back"
+              @click="copyDraft"
+            >
+              Salin teks
+            </button>
+            <button v-if="step < 3" type="submit" class="wb-wiz-btn-next">
+              Lanjut
+            </button>
+            <button v-else type="submit" class="wb-wiz-btn-next">
+              Kirim ke WhatsApp →
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
   </section>
 </template>

@@ -20,7 +20,9 @@ import {
   productWaMessage,
   complaintWaMessage,
   internshipWaMessage,
+  feedbackWaMessage,
 } from "./whatsapp.ts";
+import mark from "./media/wb-mark.png";
 
 const printReceipt = () => {
   document.body.classList.add("receipt");
@@ -75,6 +77,49 @@ const receipt = ref(false);
 const ordering = page === "keranjang";
 const service = ["servis", "survei"].includes(page);
 const internship = page === "daftar-magang";
+const helpWizard = ["keluhan", "saran"].includes(page);
+const wizStep = ref(1);
+const wizSteps = computed(() =>
+  page === "keluhan"
+    ? [
+        { id: 1, title: "Data Pelapor" },
+        { id: 2, title: "Detail Keluhan" },
+        { id: 3, title: "Ringkasan & WA" },
+      ]
+    : [
+        { id: 1, title: "Data Pengirim" },
+        { id: 2, title: "Kritik & Saran" },
+        { id: 3, title: "Ringkasan & WA" },
+      ],
+);
+
+function nextWizStep() {
+  if (wizStep.value === 1) {
+    if (!String(data.value.name || "").trim()) {
+      error.value = "Mohon isi nama Anda terlebih dahulu.";
+      return;
+    }
+    if (String(data.value.contact || "").trim().length < 5) {
+      error.value =
+        "Mohon isi nomor WhatsApp atau surel aktif (min. 5 karakter).";
+      return;
+    }
+  }
+  if (wizStep.value === 2 && !String(data.value.text || "").trim()) {
+    error.value =
+      page === "keluhan"
+        ? "Mohon tuliskan uraian keluhan Anda."
+        : "Mohon tuliskan kritik atau saran Anda.";
+    return;
+  }
+  error.value = "";
+  if (wizStep.value < 3) wizStep.value++;
+}
+
+function prevWizStep() {
+  error.value = "";
+  if (wizStep.value > 1) wizStep.value--;
+}
 
 const total = computed(() =>
   items.value.reduce((sum, i) => sum + i.qty * (i.price || 0), 0),
@@ -109,6 +154,13 @@ const waDraftText = computed(() => {
       name: data.value.name,
       institution: data.value.related,
       location: data.value.location,
+      detail: data.value.text,
+    });
+  }
+  if (page === "saran") {
+    return feedbackWaMessage({
+      name: data.value.name,
+      institution: data.value.related || data.value.contact,
       detail: data.value.text,
     });
   }
@@ -148,7 +200,10 @@ async function copyText(text: string, label: string) {
   }
 }
 
-async function send() {
+async function send(openWa = false) {
+  if (openWa) {
+    window.open(waDirectHref.value, "_blank", "noopener,noreferrer");
+  }
   busy.value = true;
   try {
     const picked = file.value?.files?.[0];
@@ -164,6 +219,9 @@ async function send() {
       access.value = { id: result.id, code: result.code };
       receipt.value = true;
       if (ordering) items.value.forEach((i) => change(i.id, 0));
+      if (openWa) {
+        notice.value = "Data tersimpan dan pesan WhatsApp sudah disiapkan.";
+      }
       window.scrollTo(0, 0);
     }
   } catch (e) {
@@ -403,6 +461,209 @@ async function lookup(action = "") {
     </label>
     <button :disabled="busy">Periksa status</button>
   </form>
+  <section v-else-if="helpWizard" class="wb-wiz-section">
+    <div class="wb-wiz-card">
+      <aside class="wb-wiz-rail" aria-label="Tahapan formulir">
+        <div class="wb-wiz-brand">
+          <img :src="mark" width="225" height="144" alt="" />
+          <span>WIRABUANA</span>
+        </div>
+        <h2 class="wb-wiz-title">
+          {{ page === "keluhan" ? "Ajukan keluhan" : "Kritik & saran" }}
+        </h2>
+        <ol class="wb-wiz-steps">
+          <li
+            v-for="s in wizSteps"
+            :key="s.id"
+            :class="[
+              'wb-wiz-step',
+              { done: wizStep > s.id, active: wizStep === s.id },
+            ]"
+          >
+            <button
+              type="button"
+              class="wb-wiz-step-btn"
+              @click="wizStep = s.id"
+            >
+              <span class="wb-wiz-circle" aria-hidden="true">
+                <template v-if="wizStep > s.id">✓</template>
+                <template v-else>{{ s.id }}</template>
+              </span>
+              <span class="wb-wiz-label">{{ s.title }}</span>
+            </button>
+          </li>
+        </ol>
+      </aside>
+
+      <form
+        class="wb-wiz-main"
+        @submit.prevent="wizStep < 3 ? nextWizStep() : send(true)"
+      >
+        <div v-if="wizStep === 1" class="wb-wiz-pane">
+          <p class="wb-wiz-eyebrow">
+            {{ page === "keluhan" ? "DATA PELAPOR" : "DATA PENGIRIM" }}
+          </p>
+          <div class="wb-wiz-grid-2">
+            <label class="wb-wiz-field">
+              <span>Nama lengkap</span>
+              <input
+                v-model.trim="data.name"
+                type="text"
+                required
+                placeholder="Nama Anda"
+                autocomplete="name"
+              />
+            </label>
+            <label class="wb-wiz-field">
+              <span>Nomor WhatsApp / surel</span>
+              <input
+                v-model.trim="data.contact"
+                type="text"
+                required
+                minlength="5"
+                placeholder="08xx / email@contoh.com"
+              />
+            </label>
+          </div>
+
+          <template v-if="page === 'keluhan'">
+            <p class="wb-wiz-eyebrow">UNIT &amp; KATEGORI KELUHAN</p>
+            <div class="wb-wiz-grid-2">
+              <label class="wb-wiz-field">
+                <span>Unit tujuan</span>
+                <select v-model="data.unit">
+                  <option v-for="u in units" :key="u">{{ u }}</option>
+                </select>
+              </label>
+              <label class="wb-wiz-field">
+                <span>Kategori</span>
+                <select v-model="data.category">
+                  <option
+                    v-for="s in [
+                      'Perangkat',
+                      'Jaringan',
+                      'Pesanan',
+                      'Pelayanan',
+                      'Lainnya',
+                    ]"
+                    :key="s"
+                  >
+                    {{ s }}
+                  </option>
+                </select>
+              </label>
+            </div>
+            <label class="wb-wiz-field">
+              <span>Instansi / nomor pengajuan terkait (opsional)</span>
+              <input
+                v-model.trim="data.related"
+                type="text"
+                placeholder="Contoh: SMKN 1 Balikpapan / WB-..."
+              />
+            </label>
+          </template>
+
+          <template v-else>
+            <p class="wb-wiz-eyebrow">ASAL INSTANSI / AREA</p>
+            <label class="wb-wiz-field">
+              <span>Instansi atau area (opsional)</span>
+              <input
+                v-model.trim="data.related"
+                type="text"
+                placeholder="Contoh: Balikpapan Utara / SMKN 1"
+              />
+            </label>
+          </template>
+        </div>
+
+        <div v-else-if="wizStep === 2" class="wb-wiz-pane">
+          <p class="wb-wiz-eyebrow">
+            {{ page === "keluhan" ? "URAIAN KELUHAN" : "ISI KRITIK DAN SARAN" }}
+          </p>
+          <label class="wb-wiz-field">
+            <span>{{
+              page === "keluhan"
+                ? "Ceritakan kendala yang Anda alami"
+                : "Tuliskan masukan Anda untuk peningkatan layanan"
+            }}</span>
+            <textarea
+              v-model.trim="data.text"
+              rows="5"
+              required
+              :placeholder="
+                page === 'keluhan'
+                  ? 'Jelaskan detail keluhan beserta lokasi atau perangkat terkait.'
+                  : 'Tulis kritik atau saran Anda di sini...'
+              "
+            ></textarea>
+          </label>
+
+          <p class="wb-wiz-eyebrow">LAMPIRAN (OPSIONAL)</p>
+          <div class="file-picker">
+            <label class="btn plain file-trigger">
+              Pilih foto bukti
+              <input
+                ref="file"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                @change="pickFile"
+              />
+            </label>
+            <span v-if="filename" class="file-name">{{ filename }}</span>
+            <button
+              v-if="filename"
+              type="button"
+              class="plain small-btn"
+              @click="clearFile"
+            >
+              Hapus
+            </button>
+          </div>
+        </div>
+
+        <div v-else class="wb-wiz-pane">
+          <p class="wb-wiz-eyebrow">RINGKASAN PESAN WHATSAPP</p>
+          <p class="wb-wiz-hint">
+            Saat Anda klik kirim, laporan akan tersimpan sekaligus langsung
+            membuka WhatsApp dengan informasi yang sudah Anda isi.
+          </p>
+          <pre class="wb-wiz-preview">{{ waDraftText }}</pre>
+        </div>
+
+        <div class="wb-wiz-footer">
+          <button
+            v-if="wizStep > 1"
+            type="button"
+            class="wb-wiz-btn-back"
+            @click="prevWizStep"
+          >
+            Kembali
+          </button>
+          <div class="wb-wiz-footer-right">
+            <button
+              v-if="wizStep === 3"
+              type="button"
+              class="wb-wiz-btn-back"
+              @click="copyText(waDraftText, 'Pesan WhatsApp')"
+            >
+              Salin teks
+            </button>
+            <button v-if="wizStep < 3" type="submit" class="wb-wiz-btn-next">
+              Lanjut
+            </button>
+            <button
+              v-else
+              type="submit"
+              class="wb-wiz-btn-next"
+              :disabled="busy"
+            >
+              Kirim ke WhatsApp →
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
   <template v-else>
     <template v-if="ordering">
       <div class="actions back-top">
@@ -449,7 +710,11 @@ async function lookup(action = "") {
         }}
       </h3>
     </template>
-    <form v-if="!ordering || items.length" class="sheet" @submit.prevent="send">
+    <form
+      v-if="!ordering || items.length"
+      class="sheet"
+      @submit.prevent="send(false)"
+    >
       <p v-if="internship" class="form-intro">
         Lengkapi data peserta dan unggah surat pengantar resmi dari sekolah atau
         kampus (format PDF atau foto). Setelah terkirim, Anda akan menerima

@@ -7056,3 +7056,373 @@ footer.wb-footer {
   font-size: 12.5px;
   color: #646464;
 }
+
+/* ==========================================================================
+   Centered Multi-Step Split-Card Wizard (Bantuan / Keluhan / Saran)
+   ========================================================================== */
+
+.wb-wiz-section {
+  max-width: 960px;
+  margin: 28px auto 48px;
+}
+
+.wb-wiz-card {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  background: #ffffff;
+  border: 1px solid #e6e3df;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+}
+
+.wb-wiz-rail {
+  background: linear-gradient(180deg, #faf7f4 0%, #f5efe9 100%);
+  border-right: 1px solid #ece8e3;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-wiz-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.wb-wiz-brand img {
+  height: 22px;
+  width: auto;
+}
+
+.wb-wiz-brand span {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #111111;
+}
+
+.wb-wiz-title {
+  margin: 0 0 28px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+
+.wb-wiz-title::before {
+  display: none;
+}
+
+.wb-wiz-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.wb-wiz-step {
+  position: relative;
+  padding-bottom: 26px;
+}
+
+.wb-wiz-step:last-child {
+  padding-bottom: 0;
+}
+
+.wb-wiz-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 34px;
+  bottom: 4px;
+  width: 2px;
+  background: #dfdad4;
+  transition: background 180ms ease;
+}
+
+.wb-wiz-step.done:not(:last-child)::after {
+  background: #e85002;
+}
+
+.wb-wiz-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  min-height: 32px;
+}
+
+.wb-wiz-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: #e5e1dc;
+  color: #777777;
+  flex-shrink: 0;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.wb-wiz-step.active .wb-wiz-circle {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.08);
+}
+
+.wb-wiz-step.done .wb-wiz-circle {
+  background: #e85002;
+  color: #ffffff;
+}
+
+.wb-wiz-label {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #777777;
+}
+
+.wb-wiz-step.active .wb-wiz-label,
+.wb-wiz-step.done .wb-wiz-label {
+  color: #000000;
+  font-weight: 600;
+}
+
+.wb-wiz-main {
+  padding: 36px 40px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 460px;
+  background: #ffffff;
+}
+
+.wb-wiz-pane {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.wb-wiz-eyebrow {
+  margin: 4px 0 -4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #222222;
+}
+
+.wb-wiz-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wb-wiz-field {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+
+.wb-wiz-field > span {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #555555;
+}
+
+.wb-wiz-field input,
+.wb-wiz-field select,
+.wb-wiz-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid #e2ded9;
+  border-radius: 10px;
+  background: #faf9f7;
+  color: #111111;
+  font-size: 0.94rem;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.wb-wiz-field input:focus,
+.wb-wiz-field select:focus,
+.wb-wiz-field textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #e85002;
+  box-shadow: 0 0 0 3px rgba(232, 80, 2, 0.14);
+}
+
+.wb-wiz-cats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wb-wiz-cat {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #e2ded9;
+  border-radius: 10px;
+  background: #faf9f7;
+  color: #222222;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.wb-wiz-cat:hover {
+  border-color: #111111;
+}
+
+.wb-wiz-cat.active {
+  background: #fff5ef;
+  border-color: #e85002;
+  color: #c10801;
+  font-weight: 600;
+}
+
+.wb-wiz-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555555;
+  line-height: 1.55;
+}
+
+.wb-wiz-preview {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #faf8f5;
+  border: 1px solid #e6e2dc;
+  color: #1a1a1a;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wb-wiz-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #ece8e3;
+}
+
+.wb-wiz-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.wb-wiz-btn-next {
+  min-height: 44px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: #e85002;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.wb-wiz-btn-next:hover:not(:disabled) {
+  background: #c10801;
+  transform: translateY(-1px);
+}
+
+.wb-wiz-btn-back {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid #d9d4ce;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #222222;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.wb-wiz-btn-back:hover {
+  border-color: #000000;
+  color: #000000;
+}
+
+/* Center standard .sheet forms as well so no form hugs the left edge */
+.public-page form.sheet {
+  margin-inline: auto;
+}
+
+@media (max-width: 820px) {
+  .wb-wiz-card {
+    grid-template-columns: 1fr;
+  }
+
+  .wb-wiz-rail {
+    border-right: 0;
+    border-bottom: 1px solid #ece8e3;
+    padding: 24px 20px;
+  }
+
+  .wb-wiz-title {
+    margin-bottom: 18px;
+    font-size: 1.3rem;
+  }
+
+  .wb-wiz-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  .wb-wiz-step {
+    padding-bottom: 0;
+  }
+
+  .wb-wiz-step:not(:last-child)::after {
+    display: none;
+  }
+
+  .wb-wiz-main {
+    padding: 24px 20px;
+    min-height: 0;
+  }
+
+  .wb-wiz-grid-2,
+  .wb-wiz-cats {
+    grid-template-columns: 1fr;
+  }
+}

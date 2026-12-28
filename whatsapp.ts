@@ -175,6 +175,19 @@ export function internshipWaMessage(f: WaDraftFields = {}) {
   ].join("\n");
 }
 
+export function feedbackWaMessage(f: WaDraftFields = {}) {
+  return [
+    "Halo Admin Wirabuana,",
+    "Saya ingin menyampaikan *Kritik & Saran* untuk layanan CV. Wirabuana Network Solution.",
+    "",
+    line("Nama", f.name),
+    line("Instansi / Area", f.institution || f.location),
+    line("Kritik & Saran", f.detail),
+    "",
+    "Terima kasih atas perhatiannya.",
+  ].join("\n");
+}
+
 export function chatbotHandoverMessage(summary: string) {
   return [
     "Halo Admin Wirabuana,",
