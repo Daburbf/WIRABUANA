@@ -101,18 +101,18 @@ const unitDoors = [
 const homeFlowSteps = [
   {
     num: 1,
-    title: "Pilih layanan atau produk",
+    title: "Pilih layanan atau perangkat",
     desc: "Telusuri katalog Wirabuana Computer, Network Solution, atau pengadaan perangkat.",
   },
   {
     num: 2,
-    title: "Kirim pesan otomatis via WA",
-    desc: "Klik tombol pesan agar draf WhatsApp terisi otomatis sesuai layanan yang dipilih.",
+    title: "Isi formulir pemesanan",
+    desc: "Lengkapi data dan kebutuhan Anda agar langsung diteruskan ke tim teknis kami.",
   },
   {
     num: 3,
-    title: "Pemeriksaan & penawaran",
-    desc: "Teknisi mengecek perangkat atau survei lokasi, lalu mengirim estimasi biaya atau PO.",
+    title: "Pemeriksaan & estimasi",
+    desc: "Teknisi mengecek perangkat atau survei lokasi, lalu menyampaikan rincian biaya.",
   },
   {
     num: 4,
@@ -934,8 +934,8 @@ watch(
                     Empat langkah, dari pilih layanan sampai serah terima.
                   </h2>
                 </div>
-                <RouterLink class="wb-inline-link" to="/layanan"
-                  >Lihat alur PO, servis &amp; survei lengkap</RouterLink
+                <RouterLink class="wb-inline-link" to="/layanan-komputer"
+                  >Lihat alur layanan lengkap →</RouterLink
                 >
               </div>
               <ol class="wb-rail-flow">
@@ -980,8 +980,8 @@ watch(
                   </div>
                   <div class="wb-sig-tray">
                     <p>
-                      Konsultasi cepat seputar layanan servis, jaringan, cara
-                      PO, SIPLah, dan syarat PKL.
+                      Konsultasi cepat seputar layanan servis, jaringan,
+                      pengadaan perangkat, SIPLah, dan syarat PKL.
                     </p>
                     <span class="wb-sig-link">Buka halaman Asisten →</span>
                   </div>
@@ -1613,8 +1613,8 @@ watch(
                     serta sekolah mitra di halaman Riwayat Kerja Sama.
                   </p>
                 </div>
-                <RouterLink class="btn accent" to="/kemitraan"
-                  >Buka Riwayat Kerja Sama</RouterLink
+                <RouterLink class="wb-inline-link" to="/kemitraan"
+                  >Buka Riwayat Kerja Sama →</RouterLink
                 >
               </div>
             </section>
