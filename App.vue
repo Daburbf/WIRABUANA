@@ -29,6 +29,7 @@ import MetricsChart from "./MetricsChart.vue";
 import Assistant from "./Assistant.vue";
 import ProcessFlow from "./ProcessFlow.vue";
 import HelpComplaint from "./HelpComplaint.vue";
+import PartnerDirectory from "./PartnerDirectory.vue";
 import { buildWaUrl, serviceWaMessage, productRowToWa } from "./whatsapp.ts";
 import logo from "./wirabuana.png";
 import mark from "./media/wb-mark.png";
@@ -1470,26 +1471,18 @@ watch(
               </div>
             </section>
             <section class="section-block bordered wb-partners-dir">
-              <h2>Mitra bisnis &amp; instansi</h2>
-              <p class="section-sub">
-                Sebagian perusahaan, hotel, rumah sakit, dan instansi yang
-                mempercayakan layanan TI kepada CV. Wirabuana Network Solution.
-              </p>
-              <ul class="wb-chip-list">
-                <li v-for="bp in businessPartners" :key="bp">{{ bp }}</li>
-              </ul>
-              <h2 class="wb-sub-mt">Mitra pendidikan</h2>
-              <div class="wb-edu-grid">
-                <div
-                  v-for="(schools, city) in educationPartners"
-                  :key="city"
-                  class="wb-edu-col"
-                >
-                  <h3>{{ city }}</h3>
-                  <ul class="wb-plain-list">
-                    <li v-for="sc in schools" :key="sc">{{ sc }}</li>
-                  </ul>
+              <div class="spread wb-band-head">
+                <div>
+                  <p class="wb-section-kicker">Kemitraan</p>
+                  <h2>Dipercaya 50+ mitra bisnis, instansi &amp; sekolah</h2>
+                  <p class="section-sub">
+                    Lihat seluruh kartu profil mitra bisnis, hotel, instansi,
+                    serta sekolah mitra di halaman Riwayat Kerja Sama.
+                  </p>
                 </div>
+                <RouterLink class="btn accent" to="/kemitraan"
+                  >Buka Riwayat Kerja Sama</RouterLink
+                >
               </div>
             </section>
             <section class="section-block bordered wb-contact-card">
@@ -1558,10 +1551,10 @@ watch(
           </article>
           <Archive v-else-if="path === 'magang'" />
           <Assistant v-else-if="path === 'asisten'" />
-          <WorkArchive
-            v-else-if="path === 'proyek' || path === 'kemitraan'"
-            :kind="path === 'proyek' ? 'Proyek' : 'Kemitraan'"
-          />
+          <template v-else-if="path === 'proyek' || path === 'kemitraan'">
+            <WorkArchive :kind="path === 'proyek' ? 'Proyek' : 'Kemitraan'" />
+            <PartnerDirectory v-if="path === 'kemitraan'" />
+          </template>
           <template v-else-if="path === 'bantuan'">
             <ProcessFlow mode="bantuan" />
             <HelpComplaint />
