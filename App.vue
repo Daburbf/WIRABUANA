@@ -208,9 +208,10 @@ const titles: Row = {
 
 const menus: Row = {
   Arsip: ["proyek", "kemitraan", "magang"],
+  Bantuan: ["bantuan", "keluhan", "saran"],
 };
 
-const navKeys = ["", "tentang", "layanan", "Arsip", "bantuan"];
+const navKeys = ["", "tentang", "layanan", "Arsip", "Bantuan"];
 
 const copyrightYear = new Intl.DateTimeFormat("id-ID", {
   year: "numeric",
@@ -724,14 +725,23 @@ watch(
     <template v-else-if="p.title">
       <header class="wb-header" @click.stop>
         <div class="wrap bar">
-          <RouterLink class="brand brand-official" to="/" @click="close">
+          <RouterLink
+            class="brand brand-clean-dark"
+            to="/"
+            aria-label="CV. Wirabuana Network Solution"
+            @click="close"
+          >
             <img
-              :src="logo"
-              width="1024"
+              :src="mark"
+              width="225"
               height="144"
-              alt="CV. Wirabuana Network Solution"
-              class="brand-wordmark-img"
+              alt=""
+              class="brand-clean-mark"
             />
+            <span class="brand-clean-text">
+              <strong>W<i class="wb-i">I</i>RABUANA</strong>
+              <small>NETWORK SOLUTION</small>
+            </span>
           </RouterLink>
           <nav :class="{ mobile }" aria-label="Utama">
             <div class="nav-center">
@@ -1095,11 +1105,21 @@ watch(
                   :key="item.name + item.quote"
                   class="wb-testimonial-card"
                 >
-                  <p>"{{ item.quote }}"</p>
-                  <footer>
-                    <strong>{{ item.name }}</strong>
-                    <small>{{ item.area }}</small>
-                  </footer>
+                  <span class="wb-quote-mark" aria-hidden="true">“</span>
+                  <p>{{ item.quote }}</p>
+                  <div class="wb-testimonial-author">
+                    <span class="wb-author-avatar" aria-hidden="true">{{
+                      item.name
+                        .split(" ")
+                        .slice(0, 2)
+                        .map((w) => w[0])
+                        .join("")
+                    }}</span>
+                    <div>
+                      <strong>{{ item.name }}</strong>
+                      <small>{{ item.area }}</small>
+                    </div>
+                  </div>
                 </blockquote>
               </div>
             </section>
@@ -1623,11 +1643,21 @@ watch(
                     :key="item.name + item.quote"
                     class="wb-testimonial-card"
                   >
-                    <p>"{{ item.quote }}"</p>
-                    <footer>
-                      <strong>{{ item.name }}</strong>
-                      <small>{{ item.area }}</small>
-                    </footer>
+                    <span class="wb-quote-mark" aria-hidden="true">“</span>
+                    <p>{{ item.quote }}</p>
+                    <div class="wb-testimonial-author">
+                      <span class="wb-author-avatar" aria-hidden="true">{{
+                        item.name
+                          .split(" ")
+                          .slice(0, 2)
+                          .map((w) => w[0])
+                          .join("")
+                      }}</span>
+                      <div>
+                        <strong>{{ item.name }}</strong>
+                        <small>{{ item.area }}</small>
+                      </div>
+                    </div>
                   </blockquote>
                 </div>
               </div>
@@ -1693,14 +1723,22 @@ watch(
         <div class="wrap">
           <div class="wb-footer-grid">
             <div class="wb-footer-brand">
-              <RouterLink class="brand brand-official" to="/">
+              <RouterLink
+                class="brand brand-clean-dark"
+                to="/"
+                aria-label="CV. Wirabuana Network Solution"
+              >
                 <img
-                  :src="logo"
-                  width="1024"
+                  :src="mark"
+                  width="225"
                   height="144"
-                  alt="CV. Wirabuana Network Solution"
-                  class="brand-wordmark-img"
+                  alt=""
+                  class="brand-clean-mark"
                 />
+                <span class="brand-clean-text">
+                  <strong>W<i class="wb-i">I</i>RABUANA</strong>
+                  <small>NETWORK SOLUTION</small>
+                </span>
               </RouterLink>
               <address class="wb-footer-address">
                 <span v-if="p.address">{{ p.address }}</span>

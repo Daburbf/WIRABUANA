@@ -98,16 +98,19 @@ function link(extra: Row) {
   </div>
   <template v-if="!school">
     <ProcessFlow mode="magang" />
-    <div class="intern-apply-bar compact">
-      <div>
+    <div class="wb-pkl-banner">
+      <div class="wb-pkl-banner-copy">
+        <span class="wb-pkl-badge"
+          >Program Sejak 2019 · SMK &amp; Mahasiswa</span
+        >
         <h2>Pendaftaran Magang &amp; PKL</h2>
         <p>
-          Sekolah atau mahasiswa dapat mengajukan permohonan PKL beserta surat
-          pengantar (PDF atau foto) secara langsung.
+          Ajukan permohonan PKL atau Kerja Praktik beserta surat pengantar resmi
+          dari sekolah atau kampus (PDF atau foto) secara langsung.
         </p>
       </div>
-      <RouterLink class="btn bright" to="/daftar-magang"
-        >Daftar Magang / PKL</RouterLink
+      <RouterLink class="btn accent wb-pkl-cta" to="/daftar-magang"
+        >Daftar Magang / PKL →</RouterLink
       >
     </div>
     <p class="section-sub">
@@ -151,7 +154,27 @@ function link(extra: Row) {
         <option value="">Semua angkatan</option>
         <option v-for="v in yearOptions" :key="v">{{ v }}</option>
       </select>
-      <button>Cari sekolah</button>
+      <button
+        type="submit"
+        class="wb-icon-search-btn"
+        aria-label="Cari sekolah"
+        title="Cari sekolah"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+      </button>
     </form>
     <p v-if="list('Sekolah').length && !schools.length" class="empty-note">
       Belum ada sekolah yang sesuai. Coba lihat semua angkatan.

@@ -6858,3 +6858,201 @@ footer.wb-footer {
   color: #ffffff;
   transform: translateY(-2px);
 }
+
+/* Transparent dark-bg Wirabuana wordmark (no white box), minimalist icon search button, editorial PKL banner, and clean Testimonial cards */
+.brand-clean-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+.brand-clean-mark {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.brand-clean-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-clean-text strong {
+  font-family: "Host Grotesk", "Plus Jakarta Sans", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.brand-clean-text .wb-i {
+  font-style: normal;
+  color: #e85002;
+}
+
+.brand-clean-text small {
+  font-family: "Host Grotesk", "Plus Jakarta Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: #a7a7a7;
+  margin-top: 3px;
+}
+
+.wb-icon-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  background: #000000;
+  border: 1px solid #000000;
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background 0.16s var(--ease),
+    border-color 0.16s var(--ease);
+}
+
+.wb-icon-search-btn:hover {
+  background: #e85002;
+  border-color: #e85002;
+}
+
+.wb-pkl-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 36px;
+  margin-bottom: 36px;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      80% 140% at 96% 12%,
+      rgba(232, 80, 2, 0.42) 0%,
+      rgba(193, 8, 1, 0.22) 38%,
+      rgba(0, 0, 0, 0.96) 76%
+    ),
+    #000000;
+  border: 1px solid #262626;
+  color: #ffffff;
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.35);
+}
+
+.wb-pkl-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f16001;
+  margin-bottom: 8px;
+}
+
+.wb-pkl-banner h2 {
+  color: #ffffff;
+  margin: 0 0 8px;
+  font-size: clamp(22px, 2.4vw, 28px);
+}
+
+.wb-pkl-banner p {
+  color: #d4d4d8;
+  margin: 0;
+  font-size: 14.5px;
+  max-width: 56ch;
+}
+
+.wb-pkl-cta {
+  background: #e85002;
+  border-color: #e85002;
+  color: #ffffff;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 0 22px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wb-pkl-cta:hover {
+  background: #f16001;
+  border-color: #f16001;
+  color: #ffffff;
+}
+
+/* Clean editorial Testimonial cards (no dark footer bug) */
+.wb-testimonial-card {
+  margin: 0;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+
+.wb-testimonial-card:hover {
+  transform: translateY(-2px);
+  border-color: #e85002;
+}
+
+.wb-quote-mark {
+  font-family: "Host Grotesk", Georgia, serif;
+  font-size: 46px;
+  line-height: 0.7;
+  color: #e85002;
+  user-select: none;
+}
+
+.wb-testimonial-card p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #111316;
+  margin: 0;
+  flex: 1;
+}
+
+.wb-testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.wb-author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #000000;
+  color: #f16001;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Host Grotesk", "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.wb-testimonial-author strong {
+  display: block;
+  font-size: 14.5px;
+  color: #000000;
+  line-height: 1.25;
+}
+
+.wb-testimonial-author small {
+  display: block;
+  font-size: 12.5px;
+  color: #646464;
+}
