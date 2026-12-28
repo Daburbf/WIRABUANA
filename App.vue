@@ -31,6 +31,7 @@ import ProcessFlow from "./ProcessFlow.vue";
 import HelpComplaint from "./HelpComplaint.vue";
 import PartnerDirectory from "./PartnerDirectory.vue";
 import HoursCalendar from "./HoursCalendar.vue";
+import ServiceOrder from "./ServiceOrder.vue";
 import { buildWaUrl, serviceWaMessage, productRowToWa } from "./whatsapp.ts";
 import logo from "./wirabuana.png";
 import mark from "./media/wb-mark.png";
@@ -198,6 +199,7 @@ const titles: Row = {
   "": "Beranda",
   tentang: "Tentang Kami",
   layanan: "Layanan",
+  pesan: "Pemesanan Layanan",
   proyek: "Proyek Instalasi",
   magang: "Magang & PKL",
   "daftar-magang": "Daftar Magang & PKL",
@@ -1199,171 +1201,129 @@ watch(
             <span>{{ titles[path] || "Tidak ditemukan" }}</span>
           </div>
           <div
-            v-if="path !== 'tentang' && path !== 'asisten'"
+            v-if="path !== 'tentang' && path !== 'asisten' && path !== 'pesan'"
             class="spread page-head"
           >
             <h1>{{ titles[path] || "Halaman tidak ditemukan" }}</h1>
-            <RouterLink
-              v-if="path === 'layanan' && cartCount"
-              class="btn pill primary"
-              to="/keranjang"
-              >Daftar permintaan ({{ cartCount }})</RouterLink
-            >
           </div>
           <template v-if="path === 'layanan'">
             <ProcessFlow mode="layanan" />
-            <div class="units">
-              <section
-                v-for="(unit, n) in units.slice(0, 2)"
-                :key="unit"
-                :id="n ? 'jaringan' : 'komputer'"
-              >
-                <div class="unitname">
-                  <img
-                    v-if="cover(list('Identitas')[n])"
-                    :src="'/foto/' + cover(list('Identitas')[n])?.id"
-                    :alt="unit"
-                  />
-                  <template v-else>
-                    <svg
-                      viewBox="0 0 36 36"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        v-if="!n"
-                        d="M4 5H32V24H4ZM18 24V31M10 31H26M4 19H32"
-                      />
-                      <path
-                        v-else
-                        d="M13 3H23V12H13ZM2 24H12V33H2ZM24 24H34V33H24ZM18 12V18M7 24V18H29V24"
-                      />
-                    </svg>
-                    <h2>{{ unit }}</h2>
-                  </template>
+
+            <section
+              v-for="(unit, n) in units.slice(0, 2)"
+              :key="unit"
+              :id="n ? 'jaringan' : 'komputer'"
+              class="wb-service-section"
+            >
+              <div class="spread wb-band-head">
+                <div>
+                  <p class="wb-section-kicker">
+                    {{ n ? "UNIT 02 · INFRASTRUKTUR" : "UNIT 01 · PERANGKAT" }}
+                  </p>
+                  <h2>{{ unit }}</h2>
+                  <p class="section-sub">
+                    {{
+                      n
+                        ? "Perancangan jaringan LAN/WAN, konfigurasi MikroTik, server, CCTV, dan pengelolaan jaringan terkelola."
+                        : "Servis on-site laptop, PC, dan printer, pengadaan perangkat, SIPLah sekolah, hingga pengembangan website."
+                    }}
+                  </p>
                 </div>
-                <details
-                  v-for="s in list('Layanan').filter((r) => r.unit === unit)"
+              </div>
+
+              <div class="wb-service-grid">
+                <RouterLink
+                  v-for="(s, idx) in list('Layanan').filter(
+                    (r) => r.unit === unit,
+                  )"
                   :key="s.id"
-                  :open="s.id === route.query.id"
+                  :to="{ path: '/pesan', query: { id: s.id, kind: 'layanan' } }"
+                  class="wb-service-card"
                 >
-                  <summary>{{ s.title }}</summary>
-                  <p>{{ s.text }}</p>
-                  <p v-if="s.steps">{{ s.steps }}</p>
-                  <p v-if="s.location" class="meta-line">{{ s.location }}</p>
-                  <div class="actions">
-                    <a
-                      class="btn accent"
-                      :href="serviceWaHref(s)"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Pesan via WhatsApp
-                    </a>
-                    <RouterLink
-                      class="btn plain"
-                      :to="(n ? '/survei' : '/servis') + '?id=' + s.id"
-                      >{{
-                        n ? "Isi detail survei" : "Isi detail servis"
-                      }}</RouterLink
-                    >
+                  <div class="wb-service-card-top">
+                    <span class="wb-service-num">0{{ idx + 1 }}</span>
+                    <span class="wb-channel-arrow" aria-hidden="true">→</span>
                   </div>
-                </details>
-              </section>
-            </div>
+                  <h3>{{ s.title }}</h3>
+                  <p>{{ s.text }}</p>
+                  <div class="wb-service-card-foot">
+                    <small v-if="s.location">{{ s.location }}</small>
+                    <span class="wb-service-cta">Pesan layanan →</span>
+                  </div>
+                </RouterLink>
+              </div>
+            </section>
+
             <section
               v-if="products.length"
               id="produk"
-              class="section-block bordered product-section"
+              class="wb-service-section"
             >
-              <div class="spread heading">
+              <div class="spread wb-band-head">
                 <div>
+                  <p class="wb-section-kicker">Katalog perangkat</p>
                   <h2>Pengadaan perangkat</h2>
                   <p class="section-sub">
-                    Klik pesan langsung ke WhatsApp untuk satu perangkat, atau
-                    tambahkan beberapa perangkat ke daftar permintaan PO.
+                    Pilih perangkat yang dibutuhkan untuk langsung mengisi
+                    formulir pemesanan di halaman khusus.
                   </p>
                 </div>
-                <RouterLink v-if="cartCount" class="btn" to="/keranjang"
-                  >Lihat daftar ({{ cartCount }})</RouterLink
-                >
               </div>
-              <div class="product-grid">
-                <div
+              <div class="wb-service-grid">
+                <RouterLink
                   v-for="prod in products"
                   :key="prod.id"
-                  class="product-card"
+                  :to="{
+                    path: '/pesan',
+                    query: { id: prod.id, kind: 'produk' },
+                  }"
+                  class="wb-service-card wb-product-sig"
                 >
-                  <img
-                    v-if="cover(prod)"
-                    :src="'/mini/' + cover(prod)?.id"
-                    :alt="cover(prod)?.title || prod.title"
-                  />
-                  <div class="product-body">
-                    <small>{{
-                      prod.category || prod.unit || "Perangkat"
-                    }}</small>
-                    <h3>{{ prod.title }}</h3>
-                    <p v-if="prod.text">{{ prod.text }}</p>
-                    <div class="product-foot">
-                      <strong>{{ money(prod.price) }}</strong>
-                      <small>{{
-                        prod.stock || "Konfirmasi ketersediaan"
-                      }}</small>
-                    </div>
-                    <div class="actions">
-                      <a
-                        class="btn accent small-btn"
-                        :href="productWaHref(prod)"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Pesan via WA
-                      </a>
-                      <button
-                        type="button"
-                        class="btn plain small-btn"
-                        :disabled="prod.stock === 'Habis'"
-                        @click="addProduct(prod)"
-                      >
-                        {{
-                          prod.stock === "Habis"
-                            ? "Stok habis"
-                            : cart[prod.id]
-                              ? "Daftar (" + cart[prod.id] + ")"
-                              : "+ Daftar PO"
-                        }}
-                      </button>
-                    </div>
+                  <div class="wb-service-card-top">
+                    <span class="wb-service-num">{{
+                      prod.category || "Perangkat"
+                    }}</span>
+                    <span class="wb-channel-arrow" aria-hidden="true">→</span>
                   </div>
-                </div>
+                  <h3>{{ prod.title }}</h3>
+                  <p v-if="prod.text">{{ prod.text }}</p>
+                  <div class="wb-service-card-foot">
+                    <strong>{{ money(prod.price) }}</strong>
+                    <span class="wb-service-cta">Pesan perangkat →</span>
+                  </div>
+                </RouterLink>
               </div>
             </section>
-            <section class="section-block bordered wb-siplah-box">
-              <div class="spread heading">
-                <div>
-                  <h2>Pengadaan kebutuhan sekolah (SIPLah eCatalogue)</h2>
-                  <p class="section-sub">
-                    Kami melayani pengadaan barang dan jasa sekolah melalui
-                    SIPLah eCatalogue maupun penawaran resmi instansi.
-                  </p>
-                </div>
-                <a
-                  class="btn accent"
-                  :href="siplahWaHref"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Konsultasi SIPLah via WA</a
-                >
+
+            <section class="wb-pkl-banner wb-siplah-banner">
+              <div class="wb-pkl-banner-copy">
+                <p class="wb-pkl-kicker">SIPLah eCatalogue &amp; Instansi</p>
+                <h2>Pengadaan kebutuhan sekolah &amp; kantor</h2>
+                <p>
+                  Melayani pengadaan komputer, server, jaringan internet, CCTV,
+                  speaker kelas, proyektor, printer, hingga perawatan berkala.
+                </p>
+                <ul class="wb-siplah-tags">
+                  <li v-for="item in schoolNeeds.slice(0, 8)" :key="item">
+                    {{ item }}
+                  </li>
+                </ul>
               </div>
-              <ul class="wb-chip-list">
-                <li v-for="item in schoolNeeds" :key="item">{{ item }}</li>
-              </ul>
+              <RouterLink
+                class="wb-pkl-cta"
+                :to="{
+                  path: '/pesan',
+                  query: {
+                    service: 'Pengadaan Kebutuhan Sekolah (SIPLah)',
+                    unit: 'Wirabuana Computer',
+                  },
+                }"
+              >
+                Ajukan pengadaan →
+              </RouterLink>
             </section>
           </template>
+          <ServiceOrder v-else-if="path === 'pesan'" />
           <article v-else-if="path === 'tentang'" class="about">
             <section class="about-lead">
               <div>

@@ -18,10 +18,10 @@ const flowsData: Record<
   { label: string; title: string; subtitle: string; steps: FlowStep[] }
 > = {
   po: {
-    label: "Pemesanan & PO",
-    title: "Alur Pemesanan Perangkat dengan Purchase Order (PO)",
+    label: "Pemesanan Perangkat",
+    title: "Alur Pemesanan Perangkat Komputer & Jaringan",
     subtitle:
-      "Panduan pengadaan laptop, komputer, printer, dan perangkat jaringan untuk instansi maupun perorangan.",
+      "Panduan pemesanan laptop, komputer, printer, dan perangkat jaringan untuk instansi maupun perorangan.",
     steps: [
       {
         num: 1,
@@ -30,23 +30,18 @@ const flowsData: Record<
       },
       {
         num: 2,
-        title: "Kirim via WhatsApp",
-        desc: "Klik tombol pesan agar daftar perangkat langsung terkirim ke admin.",
+        title: "Isi formulir pesanan",
+        desc: "Lengkapi data pemesan, jumlah unit, serta lokasi pengiriman.",
       },
       {
         num: 3,
-        title: "Cek stok & penawaran",
-        desc: "Admin memeriksa ketersediaan barang dan mengirimkan penawaran harga.",
+        title: "Konfirmasi stok & harga",
+        desc: "Admin memeriksa ketersediaan barang dan mengirimkan rincian penawaran.",
       },
       {
         num: 4,
-        title: "Konfirmasi PO resmi",
-        desc: "Instansi atau pemesan menyetujui penawaran dan menerbitkan PO.",
-      },
-      {
-        num: 5,
-        title: "Pengiriman & serah terima",
-        desc: "Perangkat diuji, dikirim ke lokasi, dan diselesaikan pembayarannya.",
+        title: "Pengujian & pengiriman",
+        desc: "Perangkat diuji fungsi, dikirim ke lokasi, dan diserahterimakan.",
       },
     ],
   },
@@ -59,7 +54,7 @@ const flowsData: Record<
       {
         num: 1,
         title: "Pilih layanan servis",
-        desc: "Pilih jenis servis lalu kirim gejala kerusakan lewat WhatsApp.",
+        desc: "Pilih layanan servis lalu lengkapi formulir keluhan perangkat Anda.",
       },
       {
         num: 2,
@@ -86,13 +81,13 @@ const flowsData: Record<
     steps: [
       {
         num: 1,
-        title: "Ajukan survei lokasi",
-        desc: "Kirim lokasi, jumlah ruangan, atau titik kamera melalui WhatsApp.",
+        title: "Isi formulir survei",
+        desc: "Sampaikan lokasi, jumlah ruangan, atau titik kamera pada halaman pesanan.",
       },
       {
         num: 2,
-        title: "Survei & RAB",
-        desc: "Tim meninjau jalur kabel lalu menyusun rancangan dan penawaran biaya.",
+        title: "Survei & rancangan",
+        desc: "Tim meninjau jalur kabel lalu menyusun rancangan dan estimasi biaya.",
       },
       {
         num: 3,
