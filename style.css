@@ -8268,7 +8268,7 @@ header.wb-header .dropdown .submenu a.router-link-exact-active {
    Inline Home Review Form & Auto-Rotating Testimonials
    ========================================================================== */
 
-.wb-review-toggle {
+button.wb-review-toggle {
   min-height: 40px;
   padding: 0 18px;
   border-radius: 999px;
@@ -8284,9 +8284,10 @@ header.wb-header .dropdown .submenu a.router-link-exact-active {
     background 160ms ease;
 }
 
-.wb-review-toggle:hover {
+button.wb-review-toggle:hover {
+  background: #e85002;
   border-color: #e85002;
-  color: #e85002;
+  color: #ffffff;
 }
 
 .wb-home-review-form {
