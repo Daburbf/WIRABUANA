@@ -84,12 +84,12 @@ const wizSteps = computed(() =>
     ? [
         { id: 1, title: "Data Pelapor" },
         { id: 2, title: "Detail Keluhan" },
-        { id: 3, title: "Ringkasan & WA" },
+        { id: 3, title: "Konfirmasi" },
       ]
     : [
         { id: 1, title: "Data Pengirim" },
         { id: 2, title: "Kritik & Saran" },
-        { id: 3, title: "Ringkasan & WA" },
+        { id: 3, title: "Konfirmasi" },
       ],
 );
 
@@ -622,12 +622,29 @@ async function lookup(action = "") {
         </div>
 
         <div v-else class="wb-wiz-pane">
-          <p class="wb-wiz-eyebrow">RINGKASAN PESAN WHATSAPP</p>
-          <p class="wb-wiz-hint">
-            Saat Anda klik kirim, laporan akan tersimpan sekaligus langsung
-            membuka WhatsApp dengan informasi yang sudah Anda isi.
-          </p>
-          <pre class="wb-wiz-preview">{{ waDraftText }}</pre>
+          <p class="wb-wiz-eyebrow">RINGKASAN DATA</p>
+          <dl class="wb-order-summary">
+            <div>
+              <dt>Nama</dt>
+              <dd>{{ data.name }}</dd>
+            </div>
+            <div>
+              <dt>Kontak</dt>
+              <dd>{{ data.contact }}</dd>
+            </div>
+            <div v-if="page === 'keluhan'">
+              <dt>Unit / Kategori</dt>
+              <dd>{{ data.unit }} · {{ data.category }}</dd>
+            </div>
+            <div v-if="data.related">
+              <dt>Instansi / Referensi</dt>
+              <dd>{{ data.related }}</dd>
+            </div>
+            <div>
+              <dt>{{ page === "keluhan" ? "Uraian" : "Masukan" }}</dt>
+              <dd>{{ data.text }}</dd>
+            </div>
+          </dl>
         </div>
 
         <div class="wb-wiz-footer">
@@ -640,14 +657,6 @@ async function lookup(action = "") {
             Kembali
           </button>
           <div class="wb-wiz-footer-right">
-            <button
-              v-if="wizStep === 3"
-              type="button"
-              class="wb-wiz-btn-back"
-              @click="copyText(waDraftText, 'Pesan WhatsApp')"
-            >
-              Salin teks
-            </button>
             <button v-if="wizStep < 3" type="submit" class="wb-wiz-btn-next">
               Lanjut
             </button>
@@ -657,7 +666,7 @@ async function lookup(action = "") {
               class="wb-wiz-btn-next"
               :disabled="busy"
             >
-              Kirim ke WhatsApp →
+              Kirim
             </button>
           </div>
         </div>
@@ -713,7 +722,7 @@ async function lookup(action = "") {
     <form
       v-if="!ordering || items.length"
       class="sheet"
-      @submit.prevent="send(false)"
+      @submit.prevent="send(true)"
     >
       <p v-if="internship" class="form-intro">
         Lengkapi data peserta dan unggah surat pengantar resmi dari sekolah atau
@@ -909,56 +918,11 @@ async function lookup(action = "") {
           <input required minlength="5" v-model="data.contact" />
         </label>
       </div>
-      <p class="form-note">
-        Kontak Anda hanya digunakan untuk menindaklanjuti pengajuan ini.
-        <RouterLink to="/bantuan">Baca panduan dan privasi</RouterLink>.
-      </p>
-      <div class="wb-wa-preview inline-preview">
-        <div class="wb-wa-preview-head">
-          <strong>Pesan otomatis WhatsApp</strong>
-          <small
-            >Teks menyesuaikan isian Anda agar langsung lanjut obrolan di
-            WA</small
-          >
-        </div>
-        <pre class="wb-wa-preview-body">{{ waDraftText }}</pre>
-        <div class="actions">
-          <a
-            class="btn accent"
-            :href="waDirectHref"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Lanjut obrolan di WhatsApp
-          </a>
-          <button
-            type="button"
-            class="plain"
-            @click="copyText(waDraftText, 'Pesan WhatsApp')"
-          >
-            Salin teks WA
-          </button>
-        </div>
-      </div>
-      <div v-if="ordering" class="actions">
-        <button
-          v-if="allPriced && total"
-          :disabled="busy"
-          @click="data.type = 'Pesanan'"
-        >
-          Simpan ke sistem pesanan
-        </button>
-        <button
-          :class="{ plain: allPriced && total }"
-          :disabled="busy"
-          @click="data.type = 'Penawaran'"
-        >
-          Simpan permintaan penawaran
+      <div class="wb-home-review-actions">
+        <button type="submit" class="wb-wiz-btn-next" :disabled="busy">
+          Kirim
         </button>
       </div>
-      <button v-else class="plain" :disabled="busy">
-        Simpan data {{ data.type.toLowerCase() }} ke sistem
-      </button>
     </form>
   </template>
 </template>

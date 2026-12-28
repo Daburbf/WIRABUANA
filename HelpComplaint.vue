@@ -14,7 +14,7 @@ const categories = [
 const steps = [
   { id: 1, title: "Data Pelapor" },
   { id: 2, title: "Detail Kendala" },
-  { id: 3, title: "Ringkasan & WA" },
+  { id: 3, title: "Konfirmasi" },
 ];
 
 const step = ref(1);
@@ -169,12 +169,29 @@ async function copyDraft() {
         </div>
 
         <div v-else class="wb-wiz-pane">
-          <p class="wb-wiz-eyebrow">RINGKASAN PESAN WHATSAPP</p>
-          <p class="wb-wiz-hint">
-            Data yang Anda isi otomatis disusun ke format WhatsApp di bawah.
-            Klik tombol kirim untuk langsung membuka obrolan WhatsApp.
-          </p>
-          <pre class="wb-wiz-preview">{{ draftText }}</pre>
+          <p class="wb-wiz-eyebrow">RINGKASAN LAPORAN</p>
+          <dl class="wb-order-summary">
+            <div>
+              <dt>Kategori</dt>
+              <dd>{{ selectedCategory }}</dd>
+            </div>
+            <div>
+              <dt>Nama</dt>
+              <dd>{{ name }}</dd>
+            </div>
+            <div v-if="institution">
+              <dt>Instansi / Tempat</dt>
+              <dd>{{ institution }}</dd>
+            </div>
+            <div v-if="location">
+              <dt>Lokasi</dt>
+              <dd>{{ location }}</dd>
+            </div>
+            <div>
+              <dt>Kendala</dt>
+              <dd>{{ detail }}</dd>
+            </div>
+          </dl>
         </div>
 
         <div class="wb-wiz-footer">
@@ -187,20 +204,10 @@ async function copyDraft() {
             Kembali
           </button>
           <div class="wb-wiz-footer-right">
-            <button
-              v-if="step === 3"
-              type="button"
-              class="wb-wiz-btn-back"
-              @click="copyDraft"
-            >
-              Salin teks
-            </button>
             <button v-if="step < 3" type="submit" class="wb-wiz-btn-next">
               Lanjut
             </button>
-            <button v-else type="submit" class="wb-wiz-btn-next">
-              Kirim ke WhatsApp →
-            </button>
+            <button v-else type="submit" class="wb-wiz-btn-next">Kirim</button>
           </div>
         </div>
       </form>

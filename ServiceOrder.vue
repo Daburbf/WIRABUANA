@@ -527,7 +527,7 @@ async function submitOrder() {
                 class="wb-wiz-btn-next"
                 :disabled="busy"
               >
-                Kirim Pesanan →
+                Kirim
               </button>
             </div>
           </div>
