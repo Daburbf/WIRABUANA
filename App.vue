@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch, nextTick } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import {
   list,
   find,
@@ -45,11 +45,144 @@ import team3 from "./media/team-3.jpg";
 import team4 from "./media/team-4.jpg";
 
 const route = useRoute();
+const router = useRouter();
 const path = computed(() => route.path.slice(1));
 const admin = computed(() => path.value.startsWith("admin"));
 const open = ref("");
 const mobile = ref(false);
 const helpQuery = ref("");
+const heroQuery = ref("");
+
+const heroQuickChips = [
+  { label: "Servis laptop", to: "/layanan#komputer" },
+  { label: "Jaringan LAN & Wi-Fi", to: "/layanan#jaringan" },
+  { label: "Instalasi CCTV", to: "/layanan#jaringan" },
+  { label: "Pengadaan & SIPLah", to: "/layanan#produk" },
+  { label: "Data center", to: "/proyek" },
+  { label: "Magang / PKL", to: "/magang" },
+];
+
+const unitDoors = [
+  {
+    code: "UNIT 01",
+    num: "01",
+    category: "Perangkat & Aplikasi",
+    title: "Wirabuana Computer",
+    desc: "Servis on-site laptop, komputer, dan printer, pengadaan hardware/software, SIPLah eCatalogue, serta pembuatan website.",
+    tags: ["Servis On-Site", "Pengadaan", "SIPLah"],
+    meta: "5 layanan utama",
+    to: "/layanan#komputer",
+  },
+  {
+    code: "UNIT 02",
+    num: "02",
+    category: "Infrastruktur & Keamanan",
+    title: "Wirabuana Network Solution",
+    desc: "Perancangan jaringan LAN/WAN, konfigurasi MikroTik, server & data center, instalasi CCTV, PABX, dan Managed Service 24/7.",
+    tags: ["LAN & Wi-Fi", "CCTV", "Data Center"],
+    meta: "5 layanan utama",
+    to: "/layanan#jaringan",
+  },
+  {
+    code: "PROGRAM 03",
+    num: "03",
+    category: "Pendidikan & Pelatihan",
+    title: "Magang & Pelatihan TI",
+    desc: "Program Prakerin SMK, Kerja Praktik mahasiswa, serta pelatihan konfigurasi jaringan MikroTik dan CCTV sejak 2019.",
+    tags: ["Prakerin SMK", "Kerja Praktik", "Workshop"],
+    meta: "30+ sekolah mitra",
+    to: "/magang",
+  },
+];
+
+const homeFlowSteps = [
+  {
+    num: 1,
+    title: "Pilih layanan atau produk",
+    desc: "Telusuri katalog Wirabuana Computer, Network Solution, atau pengadaan perangkat.",
+  },
+  {
+    num: 2,
+    title: "Kirim pesan otomatis via WA",
+    desc: "Klik tombol pesan agar draf WhatsApp terisi otomatis sesuai layanan yang dipilih.",
+  },
+  {
+    num: 3,
+    title: "Pemeriksaan & penawaran",
+    desc: "Teknisi mengecek perangkat atau survei lokasi, lalu mengirim estimasi biaya atau PO.",
+  },
+  {
+    num: 4,
+    title: "Pengerjaan & serah terima",
+    desc: "Perbaikan atau instalasi dikerjakan sesuai kesepakatan dan diuji bersama.",
+  },
+];
+
+const quickHelpChannels = computed(() => [
+  {
+    label: "WhatsApp Servis Komputer & Printer",
+    href: buildWaUrl(
+      whatsapp.value,
+      serviceWaMessage(
+        "Service & Maintenance Komputer, Laptop & Printer",
+        "Wirabuana Computer",
+      ),
+    ),
+  },
+  {
+    label: "WhatsApp Survei Jaringan, Server & CCTV",
+    href: buildWaUrl(
+      whatsapp.value,
+      serviceWaMessage("Networking (LAN & WAN)", "Wirabuana Network Solution"),
+    ),
+  },
+  {
+    label: "WhatsApp Pengadaan Perangkat & SIPLah",
+    href: buildWaUrl(
+      whatsapp.value,
+      serviceWaMessage(
+        "Pengadaan Barang & SIPLah eCatalogue",
+        "Wirabuana Computer",
+      ),
+    ),
+  },
+  {
+    label: "Laporkan Gangguan (Form Auto-WA)",
+    to: "/bantuan",
+  },
+]);
+
+function submitHeroSearch() {
+  const q = heroQuery.value.trim().toLowerCase();
+  if (!q) {
+    router.push("/layanan");
+    return;
+  }
+  const matchedService = list("Layanan").find((s) =>
+    (s.title + " " + s.text).toLowerCase().includes(q),
+  );
+  if (matchedService) {
+    router.push({ path: "/layanan", query: { id: matchedService.id } });
+    return;
+  }
+  if (/magang|pkl|prakerin|sekolah/.test(q)) {
+    router.push("/magang");
+    return;
+  }
+  if (/proyek|portofolio|unmul|adaro|kominfo/.test(q)) {
+    router.push("/proyek");
+    return;
+  }
+  if (/keluhan|bantuan|garansi|panduan/.test(q)) {
+    router.push("/bantuan");
+    return;
+  }
+  if (/produk|laptop|printer|server|po|siplah/.test(q)) {
+    router.push({ path: "/layanan", hash: "#produk" });
+    return;
+  }
+  router.push("/layanan");
+}
 
 const titles: Row = {
   "": "Beranda",
@@ -490,15 +623,14 @@ watch(
     <template v-else-if="p.title">
       <header class="wb-header" @click.stop>
         <div class="wrap bar">
-          <RouterLink class="brand" to="/" @click="close">
+          <RouterLink class="brand brand-official" to="/" @click="close">
             <img
-              :src="mark"
-              width="225"
+              :src="logo"
+              width="1024"
               height="144"
-              alt="Logo Wirabuana"
-              class="brand-mark-img"
+              alt="CV. Wirabuana Network Solution"
+              class="brand-wordmark-img"
             />
-            <span>Wirabuana</span>
           </RouterLink>
           <nav :class="{ mobile }" aria-label="Utama">
             <div class="nav-center">
@@ -535,10 +667,17 @@ watch(
                   key === "tentang"
                     ? "Tentang"
                     : key === "daftar-magang"
-                      ? "Apply"
+                      ? "Magang"
                       : titles[key]
                 }}</RouterLink>
               </template>
+              <a
+                class="btn accent nav-cta"
+                :href="whatsapp"
+                target="_blank"
+                rel="noopener noreferrer"
+                >WhatsApp</a
+              >
             </div>
           </nav>
           <button
@@ -554,163 +693,283 @@ watch(
       </header>
       <main :key="path" class="public-page">
         <template v-if="!path">
-          <section
-            class="wb-hero"
-            @touchstart.passive="
-              startX = $event.touches[0].clientX;
-              startY = $event.touches[0].clientY;
-            "
-            @touchend.passive="swipe"
-          >
-            <div class="wb-hero-media">
-              <img
-                v-if="hero"
-                :src="'/foto/' + hero.id"
-                :alt="hero.title"
-                :style="{ objectPosition: hero.x + '% ' + hero.y + '%' }"
-              />
-              <template v-else>
-                <img
-                  v-for="(item, i) in slides"
-                  :key="item.src"
-                  :src="item.src"
-                  :alt="item.label"
-                  :fetchpriority="i === 0 ? 'high' : 'low'"
-                  :class="{ visible: i === slide }"
-                  :style="{ objectPosition: item.position }"
-                />
-              </template>
-            </div>
+          <section class="wb-portal-hero" aria-labelledby="hero-title">
+            <div class="wrap wb-portal-hero-grid">
+              <div class="wb-portal-hero-copy">
+                <p class="wb-kicker">
+                  CV. Wirabuana Network Solution · Balikpapan
+                </p>
+                <h1 id="hero-title">
+                  Semua kebutuhan TI dan jaringan, dalam satu pintu.
+                </h1>
+                <p class="wb-portal-sub">
+                  Servis komputer on-site, instalasi jaringan LAN/Wi-Fi, server
+                  data center, CCTV, pengadaan SIPLah, hingga program Prakerin
+                  SMK sejak 2019.
+                </p>
 
-            <div class="wb-hero-cutout">
-              <div class="wb-hero-inner">
-                <h1>Dukungan TI dan<br />jaringan di Balikpapan</h1>
-                <div class="wb-hero-right">
-                  <p>
-                    Servis komputer on-site, jaringan LAN/Wi-Fi, server, dan
-                    CCTV untuk rumah, sekolah, serta kantor.
-                  </p>
-                  <div class="actions">
-                    <RouterLink class="btn pill accent" to="/layanan"
-                      >Jelajahi layanan</RouterLink
-                    >
-                    <RouterLink class="btn pill outline" to="/survei"
-                      >Survei jaringan</RouterLink
-                    >
+                <form
+                  class="wb-hero-search"
+                  role="search"
+                  @submit.prevent="submitHeroSearch"
+                >
+                  <input
+                    v-model="heroQuery"
+                    type="search"
+                    placeholder='Cari layanan, mis. "servis laptop", "CCTV", "SIPLah"...'
+                    aria-label="Cari layanan Wirabuana"
+                  />
+                  <button type="submit" class="btn accent">Cari</button>
+                </form>
+
+                <div class="wb-hero-chips" aria-label="Pencarian cepat">
+                  <span>Sering dicari:</span>
+                  <RouterLink
+                    v-for="chip in heroQuickChips"
+                    :key="chip.label"
+                    :to="chip.to"
+                    class="wb-hero-chip"
+                    >{{ chip.label }}</RouterLink
+                  >
+                </div>
+              </div>
+
+              <div class="wb-portal-hero-card">
+                <div class="wb-hero-card-media">
+                  <img
+                    v-if="hero"
+                    :src="'/foto/' + hero.id"
+                    :alt="hero.title"
+                    width="640"
+                    height="400"
+                    fetchpriority="high"
+                  />
+                  <img
+                    v-else
+                    :src="slides[slide].src"
+                    :alt="slides[slide].label"
+                    width="640"
+                    height="400"
+                    fetchpriority="high"
+                  />
+                </div>
+                <div class="wb-hero-card-body">
+                  <div class="wb-hero-card-top">
+                    <strong>{{ slides[slide].label }}</strong>
+                    <span class="wb-status-pill">On-site Balikpapan</span>
                   </div>
-                  <div class="wb-trust">
-                    <div class="wb-trust-avatars" aria-hidden="true">
-                      <img :src="team1" alt="" />
-                      <img :src="team2" alt="" />
-                      <img :src="team4" alt="" />
-                    </div>
-                    <span
-                      >Dipercaya 10+ sekolah, instansi, dan bisnis sejak
-                      2019</span
+                  <p>
+                    Strat 2, RT 16 No. 28, Gunung Samarinda ·
+                    {{ p.hours || "Senin - Minggu, 09.00 - 21.00 WITA" }}
+                  </p>
+                  <div
+                    class="wb-hero-card-dots"
+                    role="tablist"
+                    aria-label="Foto dokumentasi"
+                  >
+                    <button
+                      v-for="(item, i) in slides"
+                      :key="item.label"
+                      type="button"
+                      role="tab"
+                      :aria-selected="i === slide"
+                      :class="['wb-slide-dot', { active: i === slide }]"
+                      @click="slide = i"
                     >
+                      {{ item.label }}
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
+          <section class="wrap wb-doors-wrap" aria-label="Unit usaha Wirabuana">
+            <div class="wb-doors-grid">
+              <RouterLink
+                v-for="door in unitDoors"
+                :key="door.code"
+                :to="door.to"
+                class="wb-door-card"
+              >
+                <div class="wb-door-top">
+                  <span class="wb-door-badge">{{ door.code }}</span>
+                  <span class="wb-door-num" aria-hidden="true">{{
+                    door.num
+                  }}</span>
+                </div>
+                <div class="wb-door-body">
+                  <small>{{ door.category }}</small>
+                  <h2>{{ door.title }}</h2>
+                  <p>{{ door.desc }}</p>
+                  <ul class="wb-door-tags">
+                    <li v-for="t in door.tags" :key="t">{{ t }}</li>
+                  </ul>
+                </div>
+                <div class="wb-door-foot">
+                  <strong>{{ door.meta }}</strong>
+                  <span class="wb-door-go" aria-hidden="true">→</span>
+                </div>
+              </RouterLink>
+            </div>
+          </section>
+
           <div class="wrap wb-home-flow">
             <section
-              class="wb-band wb-about"
-              aria-labelledby="home-about-title"
+              class="wb-band wb-stepper-band"
+              aria-labelledby="home-flow-title"
             >
-              <h2 id="home-about-title">
-                Solusi TI lokal berstandar profesional
-              </h2>
-              <div class="wb-about-copy">
-                <p>
-                  Wirabuana hadir di Balikpapan sebagai penyedia layanan
-                  teknologi informasi untuk kebutuhan rumah, sekolah, dan
-                  bisnis. Melalui layanan on-site maupun workshop, teknisi kami
-                  membantu perbaikan laptop dan komputer, pengadaan perangkat,
-                  hingga pengelolaan jaringan LAN, Wi-Fi, server, dan CCTV.
-                </p>
-                <p>
-                  Sejak 2019, Wirabuana juga aktif membimbing siswa SMK melalui
-                  program Praktik Kerja Industri (Prakerin) serta mengerjakan
-                  proyek infrastruktur untuk Universitas Mulawarman, SMKN 1
-                  Balikpapan, PLN, Balai Karantina, Adaro, JK Kos, dan berbagai
-                  sekolah di Kalimantan Timur.
-                </p>
-              </div>
-            </section>
-
-            <MetricsChart class="wb-band" />
-
-            <section class="wb-band wb-gallery" aria-labelledby="gallery-title">
-              <h2 id="gallery-title">Dokumentasi pekerjaan</h2>
-              <div class="wb-gallery-grid">
-                <div
-                  v-for="img in fieldGallery"
-                  :key="img.src"
-                  class="wb-gallery-item"
-                >
-                  <img :src="img.src" :alt="img.alt" loading="lazy" />
+              <div class="spread wb-band-head">
+                <div>
+                  <p class="wb-section-kicker">Alur layanan</p>
+                  <h2 id="home-flow-title">
+                    Empat langkah, dari pilih layanan sampai serah terima.
+                  </h2>
                 </div>
-              </div>
-            </section>
-
-            <LogoMeaning class="wb-band" />
-
-            <section class="wb-band wb-team" aria-labelledby="team-title">
-              <div class="wb-center-head">
-                <h2 id="team-title">Tim di balik layanan</h2>
-                <p>
-                  Teknisi perangkat keras, spesialis jaringan, instalator CCTV,
-                  dan pembimbing magang yang bekerja langsung di lapangan.
-                </p>
-              </div>
-              <div class="wb-team-grid">
-                <div
-                  v-for="member in teamDivisions"
-                  :key="member.name"
-                  class="wb-team-card"
-                >
-                  <img
-                    :src="member.photo"
-                    :alt="member.name"
-                    width="120"
-                    height="120"
-                  />
-                  <strong>{{ member.name }}</strong>
-                  <small>{{ member.role }}</small>
-                </div>
-              </div>
-            </section>
-
-            <section class="wb-band wb-stories" aria-labelledby="stories-title">
-              <div class="spread wb-stories-head">
-                <h2 id="stories-title">Proyek &amp; kerja sama</h2>
-                <RouterLink class="wb-inline-link" to="/kemitraan"
-                  >Lihat semua</RouterLink
+                <RouterLink class="wb-inline-link" to="/layanan"
+                  >Lihat alur PO, servis &amp; survei lengkap</RouterLink
                 >
               </div>
-              <div class="wb-stories-grid">
-                <RouterLink
-                  v-for="item in featuredStories"
-                  :key="item.title"
-                  :to="item.to"
-                  class="wb-story-card"
+              <ol class="wb-h-stepper">
+                <li
+                  v-for="(step, idx) in homeFlowSteps"
+                  :key="step.num"
+                  class="wb-h-step"
                 >
-                  <div class="wb-story-photo">
-                    <img :src="item.photo" :alt="item.title" />
+                  <div class="wb-h-step-head">
+                    <span class="wb-h-step-num">{{ step.num }}</span>
+                    <span
+                      v-if="idx < homeFlowSteps.length - 1"
+                      class="wb-h-step-line"
+                      aria-hidden="true"
+                    ></span>
                   </div>
-                  <small>{{ item.meta }}</small>
-                  <h3>{{ item.title }}</h3>
-                  <p>{{ item.text }}</p>
+                  <h3>{{ step.title }}</h3>
+                  <p>{{ step.desc }}</p>
+                </li>
+              </ol>
+            </section>
+
+            <section
+              class="wb-band wb-quick-band"
+              aria-labelledby="quick-access-title"
+            >
+              <p class="wb-section-kicker">Akses cepat</p>
+              <h2 id="quick-access-title">Informasi yang sering dibutuhkan.</h2>
+              <div class="wb-quick-grid">
+                <RouterLink to="/asisten" class="wb-quick-card dark">
+                  <span class="wb-quick-tag">Asisten Virtual</span>
+                  <h3>Tanya Asisten Wirabuana</h3>
+                  <p>
+                    Konsultasi cepat seputar layanan servis, jaringan, cara PO,
+                    SIPLah, dan syarat PKL 24 jam.
+                  </p>
+                  <span class="wb-quick-cta">Buka Asisten</span>
+                </RouterLink>
+                <RouterLink to="/proyek" class="wb-quick-card">
+                  <h3>Portofolio Proyek</h3>
+                  <p>
+                    Data center Unmul, Kominfo Kaltim, PLN, Balai Karantina,
+                    Adaro, hingga IP Camera 15 km.
+                  </p>
+                  <span class="wb-quick-link">Lihat proyek</span>
+                </RouterLink>
+                <RouterLink to="/magang" class="wb-quick-card">
+                  <h3>Arsip Magang &amp; PKL</h3>
+                  <p>
+                    Dokumentasi Prakerin SMK berdasarkan sekolah, angkatan, dan
+                    album kegiatan sejak 2019.
+                  </p>
+                  <span class="wb-quick-link">Buka arsip PKL</span>
+                </RouterLink>
+                <RouterLink to="/bantuan" class="wb-quick-card">
+                  <h3>Pusat Bantuan Auto-WA</h3>
+                  <p>
+                    Laporkan gangguan jaringan, perangkat, atau CCTV dengan
+                    format pesan WhatsApp siap kirim.
+                  </p>
+                  <span class="wb-quick-link">Laporkan kendala</span>
                 </RouterLink>
               </div>
             </section>
 
             <section
+              class="wb-band wb-metrics-strip-band"
+              aria-labelledby="strip-title"
+            >
+              <div class="wb-metrics-card">
+                <div class="spread wb-metrics-top">
+                  <div>
+                    <h2 id="strip-title">
+                      Rekam jejak CV. Wirabuana Network Solution
+                    </h2>
+                    <p>
+                      Pengalaman layanan TI di Balikpapan, Samarinda,
+                      Tenggarong, hingga Kalimantan Selatan.
+                    </p>
+                  </div>
+                  <RouterLink class="btn plain" to="/tentang"
+                    >Profil &amp; daftar mitra</RouterLink
+                  >
+                </div>
+                <div class="wb-metrics-row">
+                  <div class="wb-metric-cell">
+                    <small>Prakerin SMK sejak</small>
+                    <strong class="tabular">2019</strong>
+                  </div>
+                  <div class="wb-metric-cell">
+                    <small>Sekolah &amp; instansi mitra</small>
+                    <strong class="tabular">30+</strong>
+                  </div>
+                  <div class="wb-metric-cell">
+                    <small>Kamar Managed Service</small>
+                    <strong class="tabular">100</strong>
+                  </div>
+                  <div class="wb-metric-cell">
+                    <small>Layanan teknis utama</small>
+                    <strong class="tabular">{{
+                      list("Layanan").length || 10
+                    }}</strong>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="wb-band wb-gallery" aria-labelledby="gallery-title">
+              <div class="spread wb-band-head">
+                <div>
+                  <p class="wb-section-kicker">Dokumentasi</p>
+                  <h2 id="gallery-title">Dokumentasi pekerjaan</h2>
+                </div>
+                <RouterLink class="wb-inline-link" to="/proyek"
+                  >Lihat semua proyek</RouterLink
+                >
+              </div>
+              <div class="wb-gallery-grid">
+                <figure
+                  v-for="img in fieldGallery"
+                  :key="img.src"
+                  class="wb-gallery-item"
+                >
+                  <img
+                    :src="img.src"
+                    :alt="img.alt"
+                    width="480"
+                    height="320"
+                    loading="lazy"
+                  />
+                  <figcaption>{{ img.alt }}</figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <LogoMeaning class="wb-band" />
+
+            <section
               class="wb-band wb-testimonials"
               aria-labelledby="testimonials-title"
             >
+              <p class="wb-section-kicker">Ulasan klien</p>
               <h2 id="testimonials-title">Testimoni pelanggan</h2>
               <div class="wb-testimonials-grid">
                 <blockquote
@@ -728,56 +987,56 @@ watch(
             </section>
 
             <section
-              v-if="articles.length"
-              class="wb-band wb-articles"
-              aria-labelledby="articles-title"
+              class="wb-band wb-help-split"
+              aria-labelledby="split-help-title"
             >
-              <div class="spread wb-stories-head">
-                <h2 id="articles-title">Artikel &amp; panduan TI</h2>
-                <RouterLink class="wb-inline-link" to="/bantuan"
-                  >Pusat bantuan</RouterLink
-                >
+              <div class="wb-help-split-media">
+                <img
+                  :src="configPhoto"
+                  alt="Konfigurasi perangkat jaringan oleh tim CV. Wirabuana Network Solution"
+                  width="640"
+                  height="420"
+                  loading="lazy"
+                />
+                <div class="wb-help-split-caption">
+                  <strong>Motto: Let's Make IT Easy</strong>
+                  <span
+                    >Strat 2, RT 16 No. 28, Gunung Samarinda, Balikpapan
+                    Utara</span
+                  >
+                </div>
               </div>
-              <div class="wb-articles-grid">
-                <article
-                  v-for="art in articles"
-                  :key="art.id"
-                  class="wb-article-card"
-                >
-                  <small v-if="art.start">{{ date(art.start) }}</small>
-                  <h3>{{ art.title }}</h3>
-                  <p>{{ art.text }}</p>
-                </article>
+              <div class="wb-help-split-panel">
+                <h2 id="split-help-title">Butuh bantuan atau penawaran?</h2>
+                <p>
+                  Pilih jalur WhatsApp di bawah. Teks pesan awal otomatis terisi
+                  sesuai kebutuhan Anda agar langsung dibalas tim teknis.
+                </p>
+                <div class="wb-channel-list">
+                  <template v-for="ch in quickHelpChannels" :key="ch.label">
+                    <a
+                      v-if="ch.href"
+                      class="wb-channel-btn"
+                      :href="ch.href"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{{ ch.label }}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                    <RouterLink
+                      v-else-if="ch.to"
+                      class="wb-channel-btn"
+                      :to="ch.to"
+                    >
+                      <span>{{ ch.label }}</span>
+                      <span aria-hidden="true">→</span>
+                    </RouterLink>
+                  </template>
+                </div>
               </div>
             </section>
           </div>
-
-          <section class="wb-closing" aria-labelledby="closing-title">
-            <div class="wb-closing-copy">
-              <h2 id="closing-title">
-                Siap bantu perangkat, jaringan, atau program PKL Anda.
-              </h2>
-              <p>
-                Jadwalkan kunjungan teknisi di Balikpapan, ajukan survei
-                jaringan kantor, atau kirim surat pengantar magang langsung
-                secara daring.
-              </p>
-              <div class="actions">
-                <RouterLink class="btn pill accent" to="/daftar-magang"
-                  >Daftar Magang / PKL</RouterLink
-                >
-                <RouterLink class="btn pill outline" to="/asisten"
-                  >Tanya Asisten</RouterLink
-                >
-              </div>
-            </div>
-            <div class="wb-closing-media">
-              <img
-                :src="configPhoto"
-                alt="Konfigurasi perangkat jaringan dan sistem Wirabuana"
-              />
-            </div>
-          </section>
         </template>
         <div v-if="path" class="wrap body">
           <div class="crumb">
@@ -1201,15 +1460,14 @@ watch(
         <div class="wrap">
           <div class="wb-footer-grid">
             <div class="wb-footer-brand">
-              <RouterLink class="brand" to="/">
+              <RouterLink class="brand brand-official" to="/">
                 <img
-                  :src="mark"
-                  width="225"
+                  :src="logo"
+                  width="1024"
                   height="144"
-                  alt="Logo Wirabuana"
-                  class="brand-mark-img"
+                  alt="CV. Wirabuana Network Solution"
+                  class="brand-wordmark-img"
                 />
-                <span>Wirabuana</span>
               </RouterLink>
               <address class="wb-footer-address">
                 <span v-if="p.address">{{ p.address }}</span>
