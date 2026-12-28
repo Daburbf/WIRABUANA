@@ -13,21 +13,30 @@
 }
 
 :root {
-  --bg: #f7f7f8;
+  --bg: #f9f9f9;
   --card: #ffffff;
-  --surface: #f3f2f0;
-  --ink: #111316;
-  --secondary: #474b54;
-  --deep: #0d0e11;
-  --muted: #646873;
-  --border: #e6e5e3;
-  --brand: #c94c00;
-  --brand-fill: #e85d04;
-  --brand-hover: #d45200;
-  --brand-soft: #fff4ec;
-  --brand-line: #f5c8a8;
-  --danger: #b42318;
-  --highlight: #ff9f5a;
+  --surface: #f2f2f2;
+  --ink: #000000;
+  --secondary: #333333;
+  --deep: #000000;
+  --muted: #646464;
+  --light-gray: #a7a7a7;
+  --border: #e5e5e5;
+  --brand: #c10801;
+  --brand-fill: #e85002;
+  --brand-hover: #f16001;
+  --brand-sand: #d9c3ab;
+  --brand-soft: #fff2eb;
+  --brand-line: #f5bfa3;
+  --brand-grad: linear-gradient(
+    135deg,
+    #d9c3ab 0%,
+    #f16001 30%,
+    #c10801 64%,
+    #000000 100%
+  );
+  --danger: #c10801;
+  --highlight: #f16001;
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 20px;
@@ -5749,5 +5758,222 @@ footer.wb-footer .wb-footer-base {
     height: 0;
     border-left: 0;
     border-top: 1.5px dashed var(--muted);
+  }
+}
+
+/* Exact brand palette (#E85002, #000000, #F9F9F9, #333333, #646464, #A7A7A7) + smooth dark menu animation + Board-of-Directors team cards */
+header.wb-header {
+  background: #000000;
+  border-bottom: 2px solid #e85002;
+}
+
+header.wb-header .nav-center > a,
+header.wb-header .dropdown > button {
+  padding: 8px 14px;
+  border-radius: 10px;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+header.wb-header .nav-center > a:hover,
+header.wb-header .nav-center > a.router-link-active,
+header.wb-header .dropdown > button:hover,
+header.wb-header .dropdown > button.active {
+  background: #1a1a1d;
+  color: #f9f9f9;
+}
+
+header.wb-header .nav-center > a.router-link-active,
+header.wb-header .dropdown > button.active {
+  box-shadow: inset 0 0 0 1px rgba(232, 80, 2, 0.5);
+  color: #f16001;
+}
+
+header.wb-header .submenu {
+  background: #0b0b0d;
+  border: 1px solid #262629;
+  border-top: 2px solid #e85002;
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+  transform-origin: top center;
+}
+
+header.wb-header .submenu a {
+  color: #d4d4d8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  transition:
+    background 0.18s var(--ease),
+    color 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+
+header.wb-header .submenu a:hover,
+header.wb-header .submenu a.router-link-active {
+  background: #1c1c20;
+  color: #f16001;
+  transform: translateX(3px);
+}
+
+.wb-menu-enter-active,
+.wb-menu-leave-active {
+  transition:
+    opacity 0.22s var(--ease),
+    transform 0.22s var(--ease);
+}
+
+.wb-menu-enter-from,
+.wb-menu-leave-to {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.96);
+}
+
+.wb-portal-hero {
+  background:
+    radial-gradient(
+      62% 80% at 96% 90%,
+      rgba(232, 80, 2, 0.32) 0%,
+      rgba(193, 8, 1, 0.14) 38%,
+      rgba(0, 0, 0, 0) 70%
+    ),
+    #000000;
+}
+
+.wb-sig-card {
+  background: #000000;
+  border-color: #262626;
+}
+
+.wb-sig-inset {
+  background:
+    radial-gradient(
+      110% 85% at 92% 8%,
+      rgba(232, 80, 2, 0.42) 0%,
+      rgba(241, 96, 1, 0.22) 34%,
+      rgba(217, 195, 171, 0.35) 56%,
+      #f9f9f9 82%
+    ),
+    #f9f9f9;
+}
+
+.wb-sig-icon {
+  background: #000000;
+  color: #e85002;
+}
+
+footer.wb-footer {
+  background: #000000;
+  border-top: 3px solid #e85002;
+}
+
+/* Editorial Board-of-Directors style employee cards */
+.wb-directors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.wb-director-card {
+  position: relative;
+  padding-top: 16px;
+  padding-left: 14px;
+}
+
+.wb-director-pillar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 58%;
+  background: linear-gradient(180deg, #e85002 0%, #c10801 100%);
+  border-radius: 28px 0 0 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  padding: 18px 10px;
+}
+
+.wb-director-pillar span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.18);
+  user-select: none;
+}
+
+.wb-director-frame {
+  position: relative;
+  z-index: 1;
+  border-radius: 16px 16px 8px 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #1a1a1d;
+  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.25);
+}
+
+.wb-director-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s var(--ease);
+}
+
+.wb-director-card:hover .wb-director-frame img {
+  transform: scale(1.04);
+}
+
+.wb-director-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 16px 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(193, 8, 1, 0.72) 55%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+  color: #f9f9f9;
+}
+
+.wb-director-caption h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 2px;
+}
+
+.wb-director-caption small {
+  font-size: 12px;
+  color: #f9f9f9;
+  opacity: 0.9;
+}
+
+@media (max-width: 1024px) {
+  .wb-directors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .wb-directors-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-menu-enter-active,
+  .wb-menu-leave-active,
+  .wb-director-frame img,
+  header.wb-header .submenu a {
+    transition: none;
   }
 }

@@ -753,15 +753,17 @@ watch(
                     {{ key }}
                     <span class="caret" aria-hidden="true"></span>
                   </button>
-                  <div v-if="open === key" class="submenu">
-                    <RouterLink
-                      v-for="s in menus[key]"
-                      :key="s"
-                      :to="'/' + s"
-                      @click="close"
-                      >{{ titles[s] }}</RouterLink
-                    >
-                  </div>
+                  <Transition name="wb-menu">
+                    <div v-if="open === key" class="submenu">
+                      <RouterLink
+                        v-for="s in menus[key]"
+                        :key="s"
+                        :to="'/' + s"
+                        @click="close"
+                        >{{ titles[s] }}</RouterLink
+                      >
+                    </div>
+                  </Transition>
                 </div>
                 <RouterLink v-else :to="'/' + key" @click="close">{{
                   key === "tentang"
@@ -1415,25 +1417,27 @@ watch(
                 Divisi teknis dan pendamping lapangan yang menangani layanan
                 harian Wirabuana.
               </p>
-              <div class="wb-staff-grid">
+              <div class="wb-directors-grid">
                 <article
                   v-for="emp in employeeCards"
                   :key="emp.name"
-                  class="wb-staff-card"
+                  class="wb-director-card"
                 >
-                  <div class="wb-staff-photo">
+                  <div class="wb-director-pillar" aria-hidden="true">
+                    <span>WIRABUANA</span>
+                  </div>
+                  <div class="wb-director-frame">
                     <img
                       :src="emp.photo"
                       :alt="emp.name"
                       width="320"
-                      height="240"
+                      height="380"
                       loading="lazy"
                     />
-                  </div>
-                  <div class="wb-staff-body">
-                    <small>{{ emp.role }}</small>
-                    <h3>{{ emp.name }}</h3>
-                    <p>{{ emp.focus }}</p>
+                    <div class="wb-director-caption">
+                      <h3>{{ emp.name }}</h3>
+                      <small>{{ emp.role }}</small>
+                    </div>
                   </div>
                 </article>
               </div>
