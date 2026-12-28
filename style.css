@@ -6179,6 +6179,17 @@ h3 {
   font-weight: 600;
 }
 
+.wb-hero-actions .btn.accent {
+  background: #e85002;
+  border-color: #e85002;
+  color: #ffffff;
+}
+
+.wb-hero-actions .btn.accent:hover {
+  background: #f16001;
+  border-color: #f16001;
+}
+
 .wb-btn-ghost {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.28);
