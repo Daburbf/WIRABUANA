@@ -8478,3 +8478,110 @@ button.wb-review-toggle:hover {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Unified Seamless Hero Composition (Left Copy + Right Emblem)
+   ========================================================================== */
+
+.wb-portal-hero {
+  background:
+    radial-gradient(
+      circle at 76% 48%,
+      rgba(232, 80, 2, 0.24) 0%,
+      rgba(193, 8, 1, 0.1) 34%,
+      rgba(0, 0, 0, 0) 64%
+    ),
+    #000000;
+}
+
+.wb-hero-unified {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 56px;
+  padding-block: 68px 88px;
+}
+
+.wb-hero-statement {
+  margin: 26px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  max-width: 560px;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.wb-hero-emblem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 28px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wb-hero-emblem-mark {
+  width: 148px;
+  height: auto;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 14px 30px rgba(232, 80, 2, 0.28));
+}
+
+.wb-hero-emblem-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.wb-hero-emblem-lockup strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.wb-hero-emblem-lockup .wb-i {
+  font-style: normal;
+  color: #e85002;
+}
+
+.wb-hero-emblem-lockup span {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.wb-hero-emblem-motto {
+  margin-top: 20px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 900px) {
+  .wb-hero-unified {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-block: 44px 64px;
+  }
+
+  .wb-hero-emblem {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 32px 16px 8px;
+  }
+
+  .wb-hero-emblem-mark {
+    width: 112px;
+  }
+}

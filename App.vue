@@ -852,7 +852,7 @@ watch(
       <main :key="path" class="public-page">
         <template v-if="!path">
           <section class="wb-portal-hero" aria-labelledby="hero-title">
-            <div class="wrap wb-portal-hero-grid">
+            <div class="wrap wb-portal-hero-grid wb-hero-unified">
               <div class="wb-portal-hero-copy">
                 <p class="wb-kicker">
                   CV. Wirabuana Network Solution · Balikpapan
@@ -865,39 +865,27 @@ watch(
                   data center, CCTV, pengadaan SIPLah, hingga program Prakerin
                   SMK sejak 2019.
                 </p>
-                <div class="wb-hero-actions">
-                  <RouterLink class="btn accent" to="/layanan"
-                    >Jelajahi Layanan</RouterLink
-                  >
-                  <RouterLink class="btn wb-btn-ghost" to="/tentang"
-                    >Tentang Wirabuana</RouterLink
-                  >
-                </div>
-                <p class="wb-hero-meta">
-                  Strat 2, RT 16 No. 28, Gunung Samarinda, Balikpapan Utara ·
-                  Senin - Jumat, 09.00 - 17.00 WITA (Sabtu &amp; Minggu Libur)
+                <p class="wb-hero-statement">
+                  Mitra infrastruktur teknologi yang terukur, responsif, dan
+                  terpercaya bagi sekolah, instansi pemerintahan, serta dunia
+                  usaha di Kalimantan.
                 </p>
               </div>
 
-              <div class="wb-hero-logo-card">
-                <div class="wb-hero-logo-stage">
-                  <img
-                    :src="mark"
-                    width="225"
-                    height="144"
-                    alt="Monogram resmi Wirabuana"
-                    class="wb-hero-mark"
-                    fetchpriority="high"
-                  />
-                  <img
-                    :src="logo"
-                    width="1024"
-                    height="144"
-                    alt="CV. Wirabuana Network Solution"
-                    class="wb-hero-wordmark"
-                  />
-                  <span class="wb-hero-motto">Let's Make IT Easy</span>
+              <div class="wb-hero-emblem" aria-label="Logo resmi Wirabuana">
+                <img
+                  :src="mark"
+                  width="225"
+                  height="144"
+                  alt="Monogram resmi Wirabuana"
+                  class="wb-hero-emblem-mark"
+                  fetchpriority="high"
+                />
+                <div class="wb-hero-emblem-lockup">
+                  <strong>W<i class="wb-i">I</i>RABUANA</strong>
+                  <span>NETWORK SOLUTION</span>
                 </div>
+                <span class="wb-hero-emblem-motto">Let's Make IT Easy</span>
               </div>
             </div>
           </section>
