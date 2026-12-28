@@ -206,18 +206,10 @@ const titles: Row = {
 };
 
 const menus: Row = {
-  History: ["magang", "kemitraan", "proyek"],
-  Bantuan: ["asisten", "bantuan", "keluhan", "saran"],
+  Arsip: ["proyek", "kemitraan", "magang"],
 };
 
-const navKeys = [
-  "",
-  "tentang",
-  "layanan",
-  "History",
-  "Bantuan",
-  "daftar-magang",
-];
+const navKeys = ["", "tentang", "layanan", "Arsip", "bantuan"];
 
 const copyrightYear = new Intl.DateTimeFormat("id-ID", {
   year: "numeric",
@@ -828,17 +820,6 @@ watch(
                   />
                   <button type="submit" class="btn accent">Cari</button>
                 </form>
-
-                <div class="wb-hero-chips" aria-label="Pencarian cepat">
-                  <span>Sering dicari:</span>
-                  <RouterLink
-                    v-for="chip in heroQuickChips"
-                    :key="chip.label"
-                    :to="chip.to"
-                    class="wb-hero-chip"
-                    >{{ chip.label }}</RouterLink
-                  >
-                </div>
               </div>
 
               <div class="wb-portal-hero-card">
@@ -909,9 +890,6 @@ watch(
                   <small>{{ door.category }}</small>
                   <h2>{{ door.title }}</h2>
                   <p>{{ door.desc }}</p>
-                  <ul class="wb-door-tags">
-                    <li v-for="t in door.tags" :key="t">{{ t }}</li>
-                  </ul>
                 </div>
                 <div class="wb-door-foot">
                   <strong>{{ door.meta }}</strong>
@@ -1053,7 +1031,7 @@ watch(
                 >
               </div>
               <div class="wb-gallery-grid">
-                <figure
+                <div
                   v-for="img in fieldGallery"
                   :key="img.src"
                   class="wb-gallery-item"
@@ -1065,8 +1043,7 @@ watch(
                     height="320"
                     loading="lazy"
                   />
-                  <figcaption>{{ img.alt }}</figcaption>
-                </figure>
+                </div>
               </div>
             </section>
 
@@ -1551,10 +1528,8 @@ watch(
           </article>
           <Archive v-else-if="path === 'magang'" />
           <Assistant v-else-if="path === 'asisten'" />
-          <template v-else-if="path === 'proyek' || path === 'kemitraan'">
-            <WorkArchive :kind="path === 'proyek' ? 'Proyek' : 'Kemitraan'" />
-            <PartnerDirectory v-if="path === 'kemitraan'" />
-          </template>
+          <WorkArchive v-else-if="path === 'proyek'" kind="Proyek" />
+          <PartnerDirectory v-else-if="path === 'kemitraan'" />
           <template v-else-if="path === 'bantuan'">
             <ProcessFlow mode="bantuan" />
             <HelpComplaint />
@@ -1630,19 +1605,6 @@ watch(
                 Cari panduan pemesanan PO, layanan on-site, SIPLah, garansi, dan
                 privasi.
               </p>
-              <div class="actions help-actions">
-                <RouterLink class="btn" to="/asisten">Tanya Asisten</RouterLink>
-                <RouterLink class="btn plain" to="/saran"
-                  >Kritik dan saran</RouterLink
-                >
-                <a
-                  class="btn plain"
-                  :href="whatsapp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Hubungi WhatsApp</a
-                >
-              </div>
               <div class="filters single">
                 <input
                   type="search"

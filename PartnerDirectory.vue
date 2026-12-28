@@ -409,10 +409,7 @@ function mapsUrl(p: PartnerCard) {
 </script>
 
 <template>
-  <section
-    class="section-block bordered wb-partner-dir"
-    aria-labelledby="partner-dir-title"
-  >
+  <section class="wb-partner-dir" aria-labelledby="partner-dir-title">
     <div class="wb-flow-head">
       <div>
         <p class="wb-section-kicker">Direktori mitra resmi</p>

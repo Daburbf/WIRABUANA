@@ -5111,3 +5111,102 @@ footer.wb-footer .wb-footer-base {
     width: 100%;
   }
 }
+
+/* Clean minimalist spacing & breathing room pass */
+.body {
+  padding-top: 44px;
+  padding-bottom: 88px;
+}
+
+.page-head {
+  margin-bottom: 32px;
+}
+
+.section-block {
+  margin-top: 64px;
+  padding-top: 48px;
+}
+
+.wb-band {
+  padding: 84px 0 64px;
+}
+
+.wb-portal-hero {
+  padding: 72px 0 132px;
+}
+
+.wb-portal-hero-grid {
+  gap: 56px;
+}
+
+.wb-doors-grid {
+  gap: 24px;
+}
+
+.wb-door-body {
+  padding: 24px;
+}
+
+.wb-h-stepper {
+  gap: 32px;
+}
+
+.wb-quick-grid {
+  gap: 24px;
+}
+
+.wb-quick-card {
+  padding: 26px;
+}
+
+.wb-gallery-grid {
+  gap: 24px;
+}
+
+.wb-testimonials-grid,
+.wb-staff-grid,
+.wb-org-branches,
+.wb-partner-cards {
+  gap: 24px;
+}
+
+.wb-help-split {
+  gap: 36px;
+}
+
+.wb-help-split-panel {
+  padding: 36px;
+}
+
+.wb-flow-section,
+.wb-help-wa {
+  padding: 36px;
+  margin-bottom: 48px;
+}
+
+.wb-partner-controls {
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.wb-partner-body {
+  padding: 20px 22px;
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .wb-band {
+    padding: 52px 0 40px;
+  }
+
+  .section-block {
+    margin-top: 44px;
+    padding-top: 32px;
+  }
+
+  .wb-flow-section,
+  .wb-help-wa,
+  .wb-help-split-panel {
+    padding: 22px;
+  }
+}
