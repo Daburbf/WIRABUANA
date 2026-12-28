@@ -1,0 +1,27 @@
+{
+  "name": "wirabuana",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node --env-file-if-exists=.env server.ts",
+    "admin": "node --env-file-if-exists=.env server.ts admin",
+    "test": "node test.ts",
+    "lint": "node lint.mjs && node node_modules/prettier/bin/prettier.cjs --check *.ts *.vue *.css *.mjs",
+    "check": "node check.mjs",
+    "dev": "npm run build && npm start"
+  },
+  "dependencies": {
+    "vue": "3.5.43",
+    "vue-router": "4.6.4",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "vite": "5.4.21",
+    "typescript": "6.0.3",
+    "prettier": "3.9.6",
+    "playwright-core": "1.66.0",
+    "vue-tsc": "^3.0.0"
+  }
+}
