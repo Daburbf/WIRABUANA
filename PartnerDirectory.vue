@@ -479,9 +479,9 @@ function mapsUrl(p: PartnerCard) {
       <article
         v-for="item in filteredPartners"
         :key="item.name"
-        class="wb-partner-card"
+        class="wb-folder-card"
       >
-        <div class="wb-partner-photo">
+        <div class="wb-folder-top">
           <img
             :src="item.photo"
             :alt="item.name"
@@ -489,19 +489,37 @@ function mapsUrl(p: PartnerCard) {
             height="400"
             loading="lazy"
           />
-          <span class="wb-partner-badge">{{ item.badge }}</span>
+          <span class="wb-folder-corner">{{ item.badge }}</span>
         </div>
-        <div class="wb-partner-body">
-          <small>{{ item.city }}</small>
-          <h3>{{ item.name }}</h3>
-          <a
-            class="wb-partner-map"
-            :href="mapsUrl(item)"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div class="wb-folder-body">
+          <svg
+            class="wb-folder-notch"
+            viewBox="0 0 360 28"
+            preserveAspectRatio="none"
+            aria-hidden="true"
           >
-            Lihat lokasi di Google Maps
-          </a>
+            <path
+              d="M 0 28 L 0 12 Q 0 0 14 0 L 146 0 Q 158 0 166 10 L 178 22 Q 184 28 196 28 L 360 28 Z"
+              fill="#1a1b1f"
+            />
+          </svg>
+          <div class="wb-folder-content">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.city }} · Mitra CV. Wirabuana</p>
+            <div class="wb-folder-foot">
+              <div class="wb-folder-date">
+                <strong>{{ item.city }}</strong>
+              </div>
+              <a
+                class="wb-folder-link"
+                :href="mapsUrl(item)"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Maps →
+              </a>
+            </div>
+          </div>
         </div>
       </article>
     </div>
