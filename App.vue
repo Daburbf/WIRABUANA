@@ -122,7 +122,9 @@ const homeFlowSteps = [
 
 const quickHelpChannels = computed(() => [
   {
-    label: "WhatsApp Servis Komputer & Printer",
+    code: "01 · PERANGKAT",
+    label: "Servis Komputer & Printer",
+    desc: "Perbaikan laptop, komputer, dan printer di lokasi atau workshop.",
     href: buildWaUrl(
       whatsapp.value,
       serviceWaMessage(
@@ -132,14 +134,18 @@ const quickHelpChannels = computed(() => [
     ),
   },
   {
-    label: "WhatsApp Survei Jaringan, Server & CCTV",
+    code: "02 · INFRASTRUKTUR",
+    label: "Survei Jaringan, Server & CCTV",
+    desc: "Perancangan LAN/Wi-Fi, MikroTik, data center, dan kamera keamanan.",
     href: buildWaUrl(
       whatsapp.value,
       serviceWaMessage("Networking (LAN & WAN)", "Wirabuana Network Solution"),
     ),
   },
   {
-    label: "WhatsApp Pengadaan Perangkat & SIPLah",
+    code: "03 · PENGADAAN",
+    label: "Pengadaan Perangkat & SIPLah",
+    desc: "Permintaan penawaran resmi, PO instansi, dan katalog sekolah.",
     href: buildWaUrl(
       whatsapp.value,
       serviceWaMessage(
@@ -149,7 +155,9 @@ const quickHelpChannels = computed(() => [
     ),
   },
   {
-    label: "Laporkan Gangguan (Form Auto-WA)",
+    code: "04 · DUKUNGAN",
+    label: "Laporkan Gangguan Teknis",
+    desc: "Sampaikan kendala jaringan, perangkat, atau CCTV melalui formulir cepat.",
     to: "/bantuan",
   },
 ]);
@@ -1140,30 +1148,43 @@ watch(
                 </div>
               </div>
               <div class="wb-help-split-panel">
+                <p class="wb-section-kicker">Layanan langsung</p>
                 <h2 id="split-help-title">Butuh bantuan atau penawaran?</h2>
                 <p>
-                  Pilih jalur WhatsApp di bawah. Teks pesan awal otomatis terisi
-                  sesuai kebutuhan Anda agar langsung dibalas tim teknis.
+                  Pilih kebutuhan Anda di bawah untuk langsung terhubung dengan
+                  tim teknis dan admin Wirabuana.
                 </p>
-                <div class="wb-channel-list">
+                <div class="wb-channel-grid">
                   <template v-for="ch in quickHelpChannels" :key="ch.label">
                     <a
                       v-if="ch.href"
-                      class="wb-channel-btn"
+                      class="wb-channel-card"
                       :href="ch.href"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <span>{{ ch.label }}</span>
-                      <span aria-hidden="true">→</span>
+                      <div class="wb-channel-card-top">
+                        <span class="wb-channel-code">{{ ch.code }}</span>
+                        <span class="wb-channel-arrow" aria-hidden="true"
+                          >↗</span
+                        >
+                      </div>
+                      <h3>{{ ch.label }}</h3>
+                      <p>{{ ch.desc }}</p>
                     </a>
                     <RouterLink
                       v-else-if="ch.to"
-                      class="wb-channel-btn"
+                      class="wb-channel-card"
                       :to="ch.to"
                     >
-                      <span>{{ ch.label }}</span>
-                      <span aria-hidden="true">→</span>
+                      <div class="wb-channel-card-top">
+                        <span class="wb-channel-code">{{ ch.code }}</span>
+                        <span class="wb-channel-arrow" aria-hidden="true"
+                          >→</span
+                        >
+                      </div>
+                      <h3>{{ ch.label }}</h3>
+                      <p>{{ ch.desc }}</p>
                     </RouterLink>
                   </template>
                 </div>
