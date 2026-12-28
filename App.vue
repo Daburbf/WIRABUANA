@@ -1768,19 +1768,107 @@ watch(
                 v-for="contact in contacts"
                 :key="contact.name"
                 :href="contact.url"
+                :aria-label="contact.name"
+                :title="contact.name"
+                class="wb-social-icon"
                 target="_blank"
                 rel="noopener noreferrer"
-                >{{
-                  contact.icon === "ig"
-                    ? "Instagram"
-                    : contact.icon === "wa"
-                      ? "WhatsApp"
-                      : contact.icon === "maps"
-                        ? "Lokasi"
-                        : "LinkedIn"
-                }}</a
               >
-              <RouterLink to="/admin/masuk">Admin</RouterLink>
+                <svg
+                  v-if="contact.icon === 'ig'"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    r="1"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+                <svg
+                  v-else-if="contact.icon === 'wa'"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5Z"
+                  />
+                  <path
+                    d="M9.5 9.2c.2-.4.5-.4.8-.2l1 1c.2.2.2.5 0 .8l-.4.5c.5.9 1.2 1.6 2.1 2.1l.5-.4c.3-.2.6-.2.8 0l1 1c.2.3.2.6-.2.8-.7.4-1.7.4-2.8-.2-1.4-.7-2.6-1.9-3.3-3.3-.6-1.1-.6-2.1-.2-2.8Z"
+                  />
+                </svg>
+                <svg
+                  v-else-if="contact.icon === 'maps'"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"
+                  />
+                  <circle cx="12" cy="9.5" r="2.5" />
+                </svg>
+                <svg
+                  v-else
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="4" />
+                  <path
+                    d="M8 10v6M8 7.5v.01M12 16v-3.5a2 2 0 0 1 4 0V16M12 10v6"
+                  />
+                </svg>
+              </a>
+              <RouterLink
+                to="/admin/masuk"
+                class="wb-social-icon"
+                aria-label="Masuk Admin"
+                title="Masuk Admin"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="4" y="11" width="16" height="10" rx="2.5" />
+                  <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+                </svg>
+              </RouterLink>
             </div>
           </div>
         </div>

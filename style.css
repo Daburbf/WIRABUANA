@@ -6790,3 +6790,71 @@ h3 {
     padding: 16px 0;
   }
 }
+
+/* Glassmorphic Header & Footer with Brand Gradient (#D9C3AB -> #F16001 -> #C10801 -> #000000) + Footer Social Icon Buttons */
+header.wb-header {
+  background: linear-gradient(
+    95deg,
+    rgba(0, 0, 0, 0.84) 0%,
+    rgba(16, 12, 10, 0.82) 56%,
+    rgba(193, 8, 1, 0.42) 82%,
+    rgba(241, 96, 1, 0.48) 95%,
+    rgba(217, 195, 171, 0.34) 100%
+  );
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid rgba(241, 96, 1, 0.45);
+}
+
+footer.wb-footer {
+  background:
+    radial-gradient(
+      70% 120% at 96% 10%,
+      rgba(241, 96, 1, 0.38) 0%,
+      rgba(193, 8, 1, 0.24) 34%,
+      rgba(217, 195, 171, 0.08) 54%,
+      rgba(0, 0, 0, 0.94) 82%
+    ),
+    rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      #000000 0%,
+      #c10801 35%,
+      #f16001 72%,
+      #d9c3ab 100%
+    )
+    1;
+}
+
+.wb-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wb-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f9f9f9;
+  transition:
+    background 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    transform 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+
+.wb-social-icon:hover {
+  background: #e85002;
+  border-color: #f16001;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
