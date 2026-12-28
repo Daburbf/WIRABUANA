@@ -8314,28 +8314,45 @@ button.wb-review-toggle:hover {
    Horizontal Rail Step Animations (.wb-rail-flow)
    ========================================================================== */
 
-@keyframes wbRailDraw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes wbRailTravel {
+@keyframes wbRailStepProgress {
   0% {
-    transform: translateX(-55%) translateY(-50%);
+    transform: translateY(-50%) scaleX(0);
+    opacity: 1;
+  }
+  18% {
+    transform: translateY(-50%) scaleX(0.25);
+    opacity: 1;
+  }
+  26% {
+    transform: translateY(-50%) scaleX(0.25);
+    opacity: 1;
+  }
+  44% {
+    transform: translateY(-50%) scaleX(0.5);
+    opacity: 1;
+  }
+  52% {
+    transform: translateY(-50%) scaleX(0.5);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(-50%) scaleX(0.75);
+    opacity: 1;
+  }
+  78% {
+    transform: translateY(-50%) scaleX(0.75);
+    opacity: 1;
+  }
+  92% {
+    transform: translateY(-50%) scaleX(1);
+    opacity: 1;
+  }
+  97% {
+    transform: translateY(-50%) scaleX(1);
     opacity: 0;
   }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
   100% {
-    transform: translateX(55%) translateY(-50%);
+    transform: translateY(-50%) scaleX(0);
     opacity: 0;
   }
 }
@@ -8343,7 +8360,7 @@ button.wb-review-toggle:hover {
 @keyframes wbStepEnterOdd {
   from {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
@@ -8354,24 +8371,11 @@ button.wb-review-toggle:hover {
 @keyframes wbStepEnterEven {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes wbDotPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(232, 80, 2, 0);
-  }
-  18% {
-    box-shadow: 0 0 0 7px rgba(232, 80, 2, 0.24);
-  }
-  36% {
-    box-shadow: 0 0 0 12px rgba(232, 80, 2, 0);
   }
 }
 
@@ -8381,7 +8385,6 @@ button.wb-review-toggle:hover {
 
 .wb-rail-flow::before {
   transform-origin: left center;
-  animation: wbRailDraw 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (min-width: 960px) {
@@ -8392,27 +8395,20 @@ button.wb-review-toggle:hover {
     right: 0;
     top: 50%;
     height: 2px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      transparent 44%,
-      rgba(232, 80, 2, 0.85) 50%,
-      rgba(241, 96, 1, 1) 54%,
-      transparent 58%,
-      transparent 100%
-    );
+    background: #e85002;
+    transform-origin: left center;
     pointer-events: none;
     z-index: 1;
-    animation: wbRailTravel 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation: wbRailStepProgress 6s ease-in-out infinite;
   }
 }
 
 .wb-rail-step:nth-child(odd) .wb-rail-body {
-  animation: wbStepEnterOdd 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wbStepEnterOdd 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .wb-rail-step:nth-child(even) .wb-rail-body {
-  animation: wbStepEnterEven 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wbStepEnterEven 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .wb-rail-step:nth-child(1) .wb-rail-body {
@@ -8432,24 +8428,7 @@ button.wb-review-toggle:hover {
 }
 
 .wb-rail-step .wb-rail-dot {
-  animation: wbDotPulse 4.8s ease-out infinite;
   transition: transform 180ms ease;
-}
-
-.wb-rail-step:nth-child(1) .wb-rail-dot {
-  animation-delay: 0.4s;
-}
-.wb-rail-step:nth-child(2) .wb-rail-dot {
-  animation-delay: 1.5s;
-}
-.wb-rail-step:nth-child(3) .wb-rail-dot {
-  animation-delay: 2.6s;
-}
-.wb-rail-step:nth-child(4) .wb-rail-dot {
-  animation-delay: 3.7s;
-}
-.wb-rail-step:nth-child(5) .wb-rail-dot {
-  animation-delay: 4.3s;
 }
 
 .wb-rail-step .wb-rail-body {

@@ -104,10 +104,7 @@ function link(extra: Row) {
           >Program Sejak 2019 · SMK &amp; Mahasiswa</span
         >
         <h2>Pendaftaran Magang &amp; PKL</h2>
-        <p>
-          Ajukan permohonan PKL atau Kerja Praktik beserta surat pengantar resmi
-          dari sekolah atau kampus (PDF atau foto) secara langsung.
-        </p>
+        <p>Ajukan permohonan PKL atau Kerja Praktik di sini.</p>
       </div>
       <RouterLink class="btn accent wb-pkl-cta" to="/daftar-magang"
         >Daftar Magang / PKL →</RouterLink
@@ -139,21 +136,6 @@ function link(extra: Row) {
         aria-label="Nama sekolah"
         v-model="search"
       />
-      <select
-        aria-label="Tahun angkatan"
-        :value="query.filter || ''"
-        @change="
-          router.push(
-            link({
-              filter: ($event.target as HTMLSelectElement).value || undefined,
-              q: search || undefined,
-            }),
-          )
-        "
-      >
-        <option value="">Semua angkatan</option>
-        <option v-for="v in yearOptions" :key="v">{{ v }}</option>
-      </select>
       <button
         type="submit"
         class="wb-icon-search-btn"
