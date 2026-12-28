@@ -878,22 +878,27 @@ watch(
                 v-for="door in unitDoors"
                 :key="door.code"
                 :to="door.to"
-                class="wb-door-card"
+                class="wb-sig-card"
               >
-                <div class="wb-door-top">
-                  <span class="wb-door-badge">{{ door.code }}</span>
-                  <span class="wb-door-num" aria-hidden="true">{{
-                    door.num
-                  }}</span>
+                <div class="wb-sig-inset">
+                  <div class="wb-sig-head">
+                    <span class="wb-sig-icon" aria-hidden="true">{{
+                      door.num
+                    }}</span>
+                    <div class="wb-sig-title">
+                      <h2>{{ door.title }}</h2>
+                      <small>{{ door.category }}</small>
+                      <span class="wb-sig-pill">Buka unit</span>
+                    </div>
+                  </div>
                 </div>
-                <div class="wb-door-body">
-                  <small>{{ door.category }}</small>
-                  <h2>{{ door.title }}</h2>
+                <div class="wb-sig-tray">
                   <p>{{ door.desc }}</p>
-                </div>
-                <div class="wb-door-foot">
-                  <strong>{{ door.meta }}</strong>
-                  <span class="wb-door-go" aria-hidden="true">→</span>
+                  <div class="wb-sig-meta">
+                    <strong>{{ door.code }}</strong>
+                    <span>{{ door.meta }}</span>
+                  </div>
+                  <span class="wb-sig-link">Jelajahi layanan →</span>
                 </div>
               </RouterLink>
             </div>
@@ -915,22 +920,24 @@ watch(
                   >Lihat alur PO, servis &amp; survei lengkap</RouterLink
                 >
               </div>
-              <ol class="wb-h-stepper">
+              <ol class="wb-rail-flow">
                 <li
-                  v-for="(step, idx) in homeFlowSteps"
+                  v-for="step in homeFlowSteps"
                   :key="step.num"
-                  class="wb-h-step"
+                  class="wb-rail-step"
                 >
-                  <div class="wb-h-step-head">
-                    <span class="wb-h-step-num">{{ step.num }}</span>
-                    <span
-                      v-if="idx < homeFlowSteps.length - 1"
-                      class="wb-h-step-line"
-                      aria-hidden="true"
-                    ></span>
+                  <div class="wb-rail-top">
+                    <span class="wb-rail-circle" aria-hidden="true">{{
+                      step.num
+                    }}</span>
+                    <span class="wb-rail-dash" aria-hidden="true"></span>
+                    <span class="wb-rail-dot" aria-hidden="true"></span>
                   </div>
-                  <h3>{{ step.title }}</h3>
-                  <p>{{ step.desc }}</p>
+                  <div class="wb-rail-body">
+                    <small class="wb-rail-tag">Tahap {{ step.num }}</small>
+                    <h3>{{ step.title }}</h3>
+                    <p>{{ step.desc }}</p>
+                  </div>
                 </li>
               </ol>
             </section>

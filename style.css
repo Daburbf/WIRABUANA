@@ -5365,3 +5365,389 @@ footer.wb-footer .wb-footer-base {
     display: none;
   }
 }
+
+/* Signature black-shell + warm-orange-white inset cards */
+.wb-sig-card {
+  display: flex;
+  flex-direction: column;
+  background: #17181c;
+  border: 1px solid #26282e;
+  border-radius: 24px;
+  padding: 8px;
+  text-decoration: none;
+  color: #ffffff;
+  box-shadow: 0 18px 40px -16px rgba(17, 19, 22, 0.28);
+  transition:
+    transform 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+
+.wb-sig-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-fill);
+}
+
+.wb-sig-inset {
+  position: relative;
+  min-height: 176px;
+  padding: 20px;
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      120% 90% at 88% 12%,
+      rgba(232, 93, 4, 0.34) 0%,
+      rgba(255, 168, 114, 0.22) 38%,
+      rgba(255, 246, 240, 0.96) 72%
+    ),
+    #fff7f2;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.wb-sig-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.wb-sig-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #111316;
+  color: var(--brand-fill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(17, 19, 22, 0.22);
+}
+
+.wb-sig-title {
+  min-width: 0;
+}
+
+.wb-sig-title h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 2px;
+  line-height: 1.2;
+}
+
+.wb-sig-title small {
+  display: block;
+  font-size: 12px;
+  color: var(--secondary);
+  margin-bottom: 8px;
+}
+
+.wb-sig-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: #17181c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wb-sig-tray {
+  padding: 18px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.wb-sig-tray p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #d4d4d8;
+  margin: 0;
+  flex: 1;
+}
+
+.wb-sig-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.wb-sig-meta strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.wb-sig-meta span {
+  color: #a1a1aa;
+}
+
+.wb-sig-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--highlight);
+}
+
+/* Apply matching dark-shell + rounded-inset aesthetic to Staff & Partner cards */
+.wb-staff-card,
+.wb-partner-card {
+  background: #17181c;
+  border: 1px solid #26282e;
+  border-radius: 22px;
+  padding: 8px;
+  color: #ffffff;
+  box-shadow: 0 16px 36px -16px rgba(17, 19, 22, 0.25);
+}
+
+.wb-staff-photo,
+.wb-partner-photo {
+  border-radius: 15px;
+}
+
+.wb-staff-body,
+.wb-partner-body {
+  padding: 16px 14px 12px;
+}
+
+.wb-staff-body small,
+.wb-partner-body small {
+  color: var(--highlight);
+}
+
+.wb-staff-body h3,
+.wb-partner-body h3 {
+  color: #ffffff;
+}
+
+.wb-staff-body p {
+  color: #d4d4d8;
+}
+
+.wb-partner-map {
+  color: var(--highlight);
+}
+
+.wb-partner-map:hover {
+  color: #ffffff;
+}
+
+/* Horizontal minimalist rail timeline (inspired by vertical dashed-dot reference, oriented horizontally) */
+.wb-rail-flow {
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  position: relative;
+}
+
+.wb-rail-flow.five-cols {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.wb-rail-flow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 74px;
+  height: 1.5px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.wb-rail-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.wb-rail-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.wb-rail-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wb-rail-step:nth-child(even) .wb-rail-circle {
+  background: var(--brand-fill);
+}
+
+.wb-rail-dash {
+  width: 0;
+  height: 22px;
+  border-left: 1.5px dashed var(--muted);
+}
+
+.wb-rail-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brand-fill);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.wb-flow-section .wb-rail-dot {
+  box-shadow: 0 0 0 4px var(--surface);
+}
+
+.wb-rail-tag {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.wb-rail-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.wb-rail-body p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--secondary);
+  margin: 0;
+}
+
+/* Minimalist clean form cards (white rounded container, outlined fields, pill chips, full-width CTA) */
+.sheet,
+.wb-review-form,
+.wb-help-wa {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px -14px rgba(17, 19, 22, 0.08);
+}
+
+.sheet,
+.wb-review-form {
+  padding: 28px;
+}
+
+.sheet input,
+.sheet select,
+.sheet textarea,
+.wb-help-wa-form input,
+.wb-help-wa-form textarea,
+.wb-review-form input,
+.wb-review-form textarea {
+  border: 1px solid #dcdad6;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  color: var(--ink);
+  transition:
+    border-color 0.16s var(--ease),
+    box-shadow 0.16s var(--ease);
+}
+
+.sheet input:focus,
+.sheet select:focus,
+.sheet textarea:focus,
+.wb-help-wa-form input:focus,
+.wb-help-wa-form textarea:focus,
+.wb-review-form input:focus,
+.wb-review-form textarea:focus {
+  border-color: var(--brand-fill);
+  box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.14);
+  outline: none;
+}
+
+.wb-cat-btn {
+  border-radius: 9999px;
+  padding: 8px 16px;
+  border: 1px solid #dcdad6;
+  background: #ffffff;
+  color: var(--secondary);
+  font-size: 13.5px;
+  transition:
+    background 0.16s var(--ease),
+    border-color 0.16s var(--ease),
+    color 0.16s var(--ease);
+}
+
+.wb-cat-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.wb-cat-btn.active {
+  background: var(--brand-soft);
+  border-color: var(--brand-fill);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.wb-review-form button[type="submit"],
+.wb-wa-preview .btn.accent {
+  border-radius: 12px;
+  min-height: 46px;
+  font-weight: 600;
+}
+
+.wb-review-form button[type="submit"] {
+  width: 100%;
+  margin-top: 6px;
+}
+
+@media (max-width: 1024px) {
+  .wb-rail-flow,
+  .wb-rail-flow.five-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wb-rail-flow::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .wb-rail-flow,
+  .wb-rail-flow.five-cols {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .wb-rail-top {
+    flex-direction: row;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .wb-rail-dash {
+    width: 24px;
+    height: 0;
+    border-left: 0;
+    border-top: 1.5px dashed var(--muted);
+  }
+}

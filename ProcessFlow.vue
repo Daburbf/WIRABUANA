@@ -204,23 +204,23 @@ const currentFlow = computed(() => flowsData[activeTab.value]);
     </div>
 
     <ol
-      :class="['wb-h-stepper', { 'five-cols': currentFlow.steps.length === 5 }]"
+      :class="['wb-rail-flow', { 'five-cols': currentFlow.steps.length === 5 }]"
     >
       <li
-        v-for="(step, idx) in currentFlow.steps"
+        v-for="step in currentFlow.steps"
         :key="activeTab + '-' + step.num"
-        class="wb-h-step"
+        class="wb-rail-step"
       >
-        <div class="wb-h-step-head">
-          <span class="wb-h-step-num">{{ step.num }}</span>
-          <span
-            v-if="idx < currentFlow.steps.length - 1"
-            class="wb-h-step-line"
-            aria-hidden="true"
-          ></span>
+        <div class="wb-rail-top">
+          <span class="wb-rail-circle" aria-hidden="true">{{ step.num }}</span>
+          <span class="wb-rail-dash" aria-hidden="true"></span>
+          <span class="wb-rail-dot" aria-hidden="true"></span>
         </div>
-        <h3>{{ step.title }}</h3>
-        <p>{{ step.desc }}</p>
+        <div class="wb-rail-body">
+          <small class="wb-rail-tag">Tahap {{ step.num }}</small>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.desc }}</p>
+        </div>
       </li>
     </ol>
   </section>
