@@ -784,12 +784,7 @@ watch(
                       : titles[key]
                 }}</RouterLink>
               </template>
-              <RouterLink
-                class="btn accent nav-cta"
-                to="/asisten"
-                @click="close"
-                >Asisten</RouterLink
-              >
+              <RouterLink to="/asisten" @click="close">Asisten</RouterLink>
             </div>
           </nav>
           <button
