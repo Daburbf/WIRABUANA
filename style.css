@@ -7783,6 +7783,10 @@ header.wb-header .dropdown .submenu a.router-link-exact-active {
   border-bottom-right-radius: 6px;
 }
 
+.wb-ai-msg.user p {
+  color: #ffffff;
+}
+
 .wb-ai-msg.assistant {
   align-self: flex-start;
   background: #f9f8f6;
