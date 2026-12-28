@@ -1473,9 +1473,10 @@ watch(
                 >
               </div>
             </section>
-            <section class="business">
+            <section class="section-block bordered business">
+              <p class="wb-section-kicker">Unit operasional</p>
               <h2>Unit usaha</h2>
-              <div class="business-grid">
+              <div class="wb-unit-logo-grid">
                 <RouterLink
                   v-for="(unit, n) in units.slice(0, 2)"
                   :key="unit"
@@ -1483,16 +1484,41 @@ watch(
                     path: '/layanan',
                     hash: n ? '#jaringan' : '#komputer',
                   }"
+                  class="wb-sig-card"
                 >
-                  <img :src="n ? network : laptop" alt="" loading="lazy" />
-                  <div>
+                  <div class="wb-unit-logo-stage">
                     <img
-                      class="unit-logo"
                       v-if="cover(list('Identitas')[n])"
+                      class="wb-unit-brand-img"
                       :src="'/foto/' + cover(list('Identitas')[n])?.id"
                       :alt="unit"
+                      loading="lazy"
                     />
-                    <h3 v-else>{{ unit }}</h3>
+                    <img
+                      v-else-if="n === 1"
+                      class="wb-unit-brand-img"
+                      :src="logo"
+                      width="1024"
+                      height="144"
+                      alt="Logo Wirabuana Network Solution"
+                      loading="lazy"
+                    />
+                    <div v-else class="wb-comp-lockup">
+                      <img
+                        :src="mark"
+                        width="225"
+                        height="144"
+                        alt="Logo Wirabuana Computer"
+                        loading="lazy"
+                      />
+                      <div>
+                        <strong>WIRABUANA</strong>
+                        <span>COMPUTER</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wb-sig-tray">
+                    <h3 class="wb-unit-card-title">{{ unit }}</h3>
                     <p>
                       {{
                         n
@@ -1500,7 +1526,9 @@ watch(
                           : "Pengadaan komputer, perbaikan laptop dan printer, serta perawatan perangkat."
                       }}
                     </p>
-                    <span>Lihat layanan {{ n ? "jaringan" : "komputer" }}</span>
+                    <span class="wb-sig-link"
+                      >Lihat layanan {{ n ? "jaringan" : "komputer" }} →</span
+                    >
                   </div>
                 </RouterLink>
               </div>
