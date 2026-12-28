@@ -30,6 +30,7 @@ import Assistant from "./Assistant.vue";
 import ProcessFlow from "./ProcessFlow.vue";
 import HelpComplaint from "./HelpComplaint.vue";
 import PartnerDirectory from "./PartnerDirectory.vue";
+import HoursCalendar from "./HoursCalendar.vue";
 import { buildWaUrl, serviceWaMessage, productRowToWa } from "./whatsapp.ts";
 import logo from "./wirabuana.png";
 import mark from "./media/wb-mark.png";
@@ -818,7 +819,7 @@ watch(
                 </div>
                 <p class="wb-hero-meta">
                   Strat 2, RT 16 No. 28, Gunung Samarinda, Balikpapan Utara ·
-                  {{ p.hours || "Senin - Minggu, 09.00 - 21.00 WITA" }}
+                  Senin - Jumat, 09.00 - 17.00 WITA (Sabtu &amp; Minggu Libur)
                 </p>
               </div>
 
@@ -1056,6 +1057,8 @@ watch(
                 </blockquote>
               </div>
             </section>
+
+            <HoursCalendar class="wb-band" />
 
             <section
               class="wb-band wb-help-split"
@@ -1452,12 +1455,7 @@ watch(
                   "Strat 2, RT 16 No. 28, Kel. Gunung Samarinda, Balikpapan Utara"
                 }}
               </p>
-              <p>
-                Jam buka:
-                <strong>{{
-                  p.hours || "Senin - Minggu, 09.00 - 21.00 WITA"
-                }}</strong>
-              </p>
+              <HoursCalendar class="wb-cal-inline" />
               <div class="actions">
                 <a
                   class="btn accent"
@@ -1653,9 +1651,10 @@ watch(
               </RouterLink>
               <address class="wb-footer-address">
                 <span v-if="p.address">{{ p.address }}</span>
-                <span>{{
-                  p.hours || "Senin - Minggu, 09.00 - 21.00 WITA"
-                }}</span>
+                <span
+                  >Senin - Jumat, 09.00 - 17.00 WITA (Sabtu &amp; Minggu
+                  Libur)</span
+                >
                 <a v-if="p.phone && phoneHref" :href="phoneHref">{{
                   p.phone
                 }}</a>
