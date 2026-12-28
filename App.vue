@@ -808,67 +808,38 @@ watch(
                   data center, CCTV, pengadaan SIPLah, hingga program Prakerin
                   SMK sejak 2019.
                 </p>
-
-                <form
-                  class="wb-hero-search"
-                  role="search"
-                  @submit.prevent="submitHeroSearch"
-                >
-                  <input
-                    v-model="heroQuery"
-                    type="search"
-                    placeholder='Cari layanan, mis. "servis laptop", "CCTV", "SIPLah"...'
-                    aria-label="Cari layanan Wirabuana"
-                  />
-                  <button type="submit" class="btn accent">Cari</button>
-                </form>
+                <div class="wb-hero-actions">
+                  <RouterLink class="btn accent" to="/layanan"
+                    >Jelajahi Layanan</RouterLink
+                  >
+                  <RouterLink class="btn wb-btn-ghost" to="/tentang"
+                    >Tentang Wirabuana</RouterLink
+                  >
+                </div>
+                <p class="wb-hero-meta">
+                  Strat 2, RT 16 No. 28, Gunung Samarinda, Balikpapan Utara ·
+                  {{ p.hours || "Senin - Minggu, 09.00 - 21.00 WITA" }}
+                </p>
               </div>
 
-              <div class="wb-portal-hero-card">
-                <div class="wb-hero-card-media">
+              <div class="wb-hero-logo-card">
+                <div class="wb-hero-logo-stage">
                   <img
-                    v-if="hero"
-                    :src="'/foto/' + hero.id"
-                    :alt="hero.title"
-                    width="640"
-                    height="400"
+                    :src="mark"
+                    width="225"
+                    height="144"
+                    alt="Monogram resmi Wirabuana"
+                    class="wb-hero-mark"
                     fetchpriority="high"
                   />
                   <img
-                    v-else
-                    :src="slides[slide].src"
-                    :alt="slides[slide].label"
-                    width="640"
-                    height="400"
-                    fetchpriority="high"
+                    :src="logo"
+                    width="1024"
+                    height="144"
+                    alt="CV. Wirabuana Network Solution"
+                    class="wb-hero-wordmark"
                   />
-                </div>
-                <div class="wb-hero-card-body">
-                  <div class="wb-hero-card-top">
-                    <strong>{{ slides[slide].label }}</strong>
-                    <span class="wb-status-pill">On-site Balikpapan</span>
-                  </div>
-                  <p>
-                    Strat 2, RT 16 No. 28, Gunung Samarinda ·
-                    {{ p.hours || "Senin - Minggu, 09.00 - 21.00 WITA" }}
-                  </p>
-                  <div
-                    class="wb-hero-card-dots"
-                    role="tablist"
-                    aria-label="Foto dokumentasi"
-                  >
-                    <button
-                      v-for="(item, i) in slides"
-                      :key="item.label"
-                      type="button"
-                      role="tab"
-                      :aria-selected="i === slide"
-                      :class="['wb-slide-dot', { active: i === slide }]"
-                      @click="slide = i"
-                    >
-                      {{ item.label }}
-                    </button>
-                  </div>
+                  <span class="wb-hero-motto">Let's Make IT Easy</span>
                 </div>
               </div>
             </div>

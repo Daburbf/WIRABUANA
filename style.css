@@ -6163,3 +6163,86 @@ h3 {
     background: #e85002;
   }
 }
+
+/* Clean Hero CTAs + Official Wirabuana Logo Showcase Card */
+.wb-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.wb-hero-actions .btn {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.wb-btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.wb-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.wb-hero-meta {
+  font-size: 13px;
+  color: #a7a7a7;
+  margin: 0;
+}
+
+.wb-hero-logo-card {
+  background: #17181c;
+  border: 1px solid #262626;
+  border-radius: 24px;
+  padding: 10px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+}
+
+.wb-hero-logo-stage {
+  border-radius: 16px;
+  padding: 56px 36px;
+  background:
+    radial-gradient(
+      110% 90% at 92% 10%,
+      rgba(232, 80, 2, 0.34) 0%,
+      rgba(217, 195, 171, 0.32) 45%,
+      #f9f9f9 80%
+    ),
+    #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.wb-hero-mark {
+  width: 140px;
+  height: auto;
+  display: block;
+}
+
+.wb-hero-wordmark {
+  width: min(280px, 100%);
+  height: auto;
+  display: block;
+}
+
+.wb-hero-motto {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #333333;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+}
