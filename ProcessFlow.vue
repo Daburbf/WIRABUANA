@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 
 export type FlowKey = "po" | "servis" | "survei" | "magang" | "bantuan";
 
@@ -173,55 +173,95 @@ const activeTab = ref<FlowKey>(
 );
 const tabs: FlowKey[] = ["po", "servis", "survei"];
 const currentFlow = computed(() => flowsData[activeTab.value]);
+const paused = ref(false);
+let timer: number | undefined;
+
+function selectFlow(key: FlowKey) {
+  activeTab.value = key;
+  restartTimer();
+}
+
+function nextFlow() {
+  const idx = tabs.indexOf(activeTab.value);
+  activeTab.value = tabs[(idx + 1) % tabs.length];
+}
+
+function restartTimer() {
+  window.clearInterval(timer);
+  if (props.mode !== "layanan") return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  timer = window.setInterval(() => {
+    if (!paused.value && !document.hidden) nextFlow();
+  }, 6000);
+}
+
+onMounted(restartTimer);
+onBeforeUnmount(() => window.clearInterval(timer));
 </script>
 
 <template>
-  <section class="wb-flow-section" :aria-label="currentFlow.title">
-    <div class="wb-flow-head">
-      <div>
-        <p class="wb-section-kicker">Instruksi &amp; alur</p>
-        <h2>{{ currentFlow.title }}</h2>
-        <p class="section-sub">{{ currentFlow.subtitle }}</p>
-      </div>
-      <div
-        v-if="mode === 'layanan'"
-        class="wb-flow-tabs"
-        role="tablist"
-        aria-label="Pilih alur layanan"
-      >
-        <button
-          v-for="key in tabs"
-          :key="key"
-          type="button"
-          role="tab"
-          :aria-selected="activeTab === key"
-          :class="['wb-flow-tab', { active: activeTab === key }]"
-          @click="activeTab = key"
-        >
-          {{ flowsData[key].label }}
-        </button>
-      </div>
+  <section
+    class="wb-flow-section"
+    :aria-label="currentFlow.title"
+    @mouseenter="paused = true"
+    @mouseleave="paused = false"
+    @focusin="paused = true"
+    @focusout="paused = false"
+  >
+    <div class="wb-flow-head wb-flow-head-center">
+      <p class="wb-section-kicker">
+        {{ mode === "layanan" ? currentFlow.label : "Instruksi & alur" }}
+      </p>
+      <h2>{{ currentFlow.title }}</h2>
+      <p class="section-sub">{{ currentFlow.subtitle }}</p>
     </div>
 
-    <ol
-      :class="['wb-rail-flow', { 'five-cols': currentFlow.steps.length === 5 }]"
-    >
-      <li
-        v-for="step in currentFlow.steps"
-        :key="activeTab + '-' + step.num"
-        class="wb-rail-step"
+    <Transition name="wb-flow-fade" mode="out-in">
+      <ol
+        :key="activeTab"
+        :class="[
+          'wb-rail-flow',
+          { 'five-cols': currentFlow.steps.length === 5 },
+        ]"
       >
-        <div class="wb-rail-top">
-          <span class="wb-rail-circle" aria-hidden="true">{{ step.num }}</span>
-          <span class="wb-rail-dash" aria-hidden="true"></span>
-          <span class="wb-rail-dot" aria-hidden="true"></span>
-        </div>
-        <div class="wb-rail-body">
-          <small class="wb-rail-tag">Tahap {{ step.num }}</small>
-          <h3>{{ step.title }}</h3>
-          <p>{{ step.desc }}</p>
-        </div>
-      </li>
-    </ol>
+        <li
+          v-for="step in currentFlow.steps"
+          :key="activeTab + '-' + step.num"
+          class="wb-rail-step"
+        >
+          <div class="wb-rail-top">
+            <span class="wb-rail-circle" aria-hidden="true">{{
+              step.num
+            }}</span>
+            <span class="wb-rail-dash" aria-hidden="true"></span>
+            <span class="wb-rail-dot" aria-hidden="true"></span>
+          </div>
+          <div class="wb-rail-body">
+            <small class="wb-rail-tag">Tahap {{ step.num }}</small>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.desc }}</p>
+          </div>
+        </li>
+      </ol>
+    </Transition>
+
+    <div
+      v-if="mode === 'layanan'"
+      class="wb-flow-dots"
+      role="tablist"
+      aria-label="Pilih alur layanan"
+    >
+      <button
+        v-for="key in tabs"
+        :key="key"
+        type="button"
+        role="tab"
+        :aria-selected="activeTab === key"
+        :aria-label="flowsData[key].label"
+        :title="flowsData[key].label"
+        :class="['wb-flow-dot', { active: activeTab === key }]"
+        @click="selectFlow(key)"
+      ></button>
+    </div>
   </section>
 </template>
