@@ -8319,35 +8319,39 @@ button.wb-review-toggle:hover {
     transform: translateY(-50%) scaleX(0);
     opacity: 1;
   }
-  18% {
-    transform: translateY(-50%) scaleX(0.25);
+  12% {
+    transform: translateY(-50%) scaleX(0.06);
     opacity: 1;
   }
-  26% {
-    transform: translateY(-50%) scaleX(0.25);
+  20% {
+    transform: translateY(-50%) scaleX(0.06);
     opacity: 1;
   }
-  44% {
-    transform: translateY(-50%) scaleX(0.5);
+  38% {
+    transform: translateY(-50%) scaleX(0.31);
     opacity: 1;
   }
-  52% {
-    transform: translateY(-50%) scaleX(0.5);
+  46% {
+    transform: translateY(-50%) scaleX(0.31);
     opacity: 1;
   }
-  70% {
-    transform: translateY(-50%) scaleX(0.75);
+  64% {
+    transform: translateY(-50%) scaleX(0.56);
     opacity: 1;
   }
-  78% {
-    transform: translateY(-50%) scaleX(0.75);
+  72% {
+    transform: translateY(-50%) scaleX(0.56);
     opacity: 1;
   }
-  92% {
+  88% {
+    transform: translateY(-50%) scaleX(0.82);
+    opacity: 1;
+  }
+  94% {
     transform: translateY(-50%) scaleX(1);
     opacity: 1;
   }
-  97% {
+  98% {
     transform: translateY(-50%) scaleX(1);
     opacity: 0;
   }
@@ -8385,6 +8389,7 @@ button.wb-review-toggle:hover {
 
 .wb-rail-flow::before {
   transform-origin: left center;
+  z-index: 0;
 }
 
 @media (min-width: 960px) {
@@ -8398,9 +8403,19 @@ button.wb-review-toggle:hover {
     background: #e85002;
     transform-origin: left center;
     pointer-events: none;
-    z-index: 1;
-    animation: wbRailStepProgress 6s ease-in-out infinite;
+    z-index: 0;
+    animation: wbRailStepProgress 6.4s ease-in-out infinite;
   }
+}
+
+.wb-rail-step {
+  position: relative;
+  z-index: 2;
+}
+
+.wb-rail-step .wb-rail-dot {
+  z-index: 3;
+  transition: transform 180ms ease;
 }
 
 .wb-rail-step:nth-child(odd) .wb-rail-body {
